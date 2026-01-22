@@ -40,21 +40,23 @@
                 <span class="logo-english">Basma Center</span>
             </a>
             
-            <div class="nav-menu" id="navMenu">
-                <a href="/" class="nav-link active">الرئيسية</a>
-                <a href="#services" class="nav-link">خدماتنا</a>
-                <a href="#about" class="nav-link">عن المركز</a>
-                <a href="#contact" class="nav-link">تواصل معنا</a>
-            </div>
-            
-            <div class="nav-auth" id="navAuth">
-                <a href="/login.html" class="btn btn-outline">تسجيل الدخول</a>
-                <a href="/register.html" class="btn btn-primary">إنشاء حساب</a>
-            </div>
-            
-            <div class="nav-user" id="navUser" style="display: none;">
-                <a href="/dashboard.html" class="btn btn-outline">لوحة التحكم</a>
-                <button class="btn btn-ghost" id="logoutBtn">خروج</button>
+            <div class="nav-collapse-container" id="navCollapseContainer">
+                <div class="nav-menu" id="navMenu">
+                    <a href="/" class="nav-link active">الرئيسية</a>
+                    <a href="#services" class="nav-link">خدماتنا</a>
+                    <a href="#about" class="nav-link">عن المركز</a>
+                    <a href="#contact" class="nav-link">تواصل معنا</a>
+                </div>
+
+                <div class="nav-auth" id="navAuth">
+                    <a href="/login.html" class="btn btn-outline">تسجيل الدخول</a>
+                    <a href="/register.html" class="btn btn-primary">إنشاء حساب</a>
+                </div>
+
+                <div class="nav-user" id="navUser" style="display: none;">
+                    <a href="/dashboard.html" class="btn btn-outline">لوحة التحكم</a>
+                    <button class="btn btn-ghost" id="logoutBtn">خروج</button>
+                </div>
             </div>
             
             <button class="nav-toggle" id="navToggle" aria-label="Toggle menu">
@@ -329,7 +331,7 @@
     <script>
         // Mobile nav toggle
         document.getElementById('navToggle').addEventListener('click', function() {
-            document.getElementById('navMenu').classList.toggle('active');
+            document.getElementById('navCollapseContainer').classList.toggle('active');
         });
         
         // Scroll effects
