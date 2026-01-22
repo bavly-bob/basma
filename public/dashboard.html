@@ -143,13 +143,20 @@
             <a href="/" class="nav-logo">
                 <span class="logo-arabic">سنتر بسمة</span>
             </a>
-            <div class="nav-menu">
-                <a href="/" class="nav-link">الرئيسية</a>
-                <a href="/dashboard.html" class="nav-link active">لوحة التحكم</a>
+            <div class="nav-collapse-container" id="navCollapseContainer">
+                <div class="nav-menu">
+                    <a href="/" class="nav-link">الرئيسية</a>
+                    <a href="/dashboard.html" class="nav-link active">لوحة التحكم</a>
+                </div>
+                <div class="nav-user" id="navUser">
+                    <button class="btn btn-ghost" id="logoutBtn">خروج</button>
+                </div>
             </div>
-            <div class="nav-user">
-                <button class="btn btn-ghost" id="logoutBtn">خروج</button>
-            </div>
+            <button class="nav-toggle" id="navToggle" aria-label="Toggle menu">
+                <span></span>
+                <span></span>
+                <span></span>
+            </button>
         </div>
     </nav>
 
@@ -262,6 +269,11 @@
         }
 
         loadDashboard();
+
+        // Mobile nav toggle
+        document.getElementById('navToggle').addEventListener('click', function() {
+            document.getElementById('navCollapseContainer').classList.toggle('active');
+        });
     </script>
 </body>
 
