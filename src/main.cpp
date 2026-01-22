@@ -40,6 +40,24 @@ int main() {
             return res;
         });
         
+        // Root endpoint
+        CROW_ROUTE(app, "/")([]{
+            crow::response res;
+            res.code = 200;
+            res.set_header("Content-Type", "text/html");
+            res.body = R"(
+                <html>
+                <head><title>Basma Center Server</title></head>
+                <body style="font-family: sans-serif; text-align: center; padding: 50px;">
+                    <h1>Basma Center Booking Platform</h1>
+                    <p>Server is running successfully.</p>
+                    <p><a href="/api">View API Info</a> | <a href="/health">Health Check</a></p>
+                </body>
+                </html>
+            )";
+            return res;
+        });
+        
         // API info endpoint
         CROW_ROUTE(app, "/api")([]{
             crow::response res;
@@ -71,7 +89,7 @@ int main() {
         int port = basma::config::Config::getServerPort();
         
         std::cout << "\n[*] Starting server on port " << port << "...\n";
-        std::cout << "[+] Server running at https://localhost:" << port << "\n\n";
+        std::cout << "[+] Server running at http://localhost:" << port << "\n\n";
         
         // Run server
         // Note: For HTTPS, configure SSL in production

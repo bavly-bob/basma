@@ -3,6 +3,8 @@
 #include <string>
 #include <optional>
 #include <curl/curl.h>
+#include <chrono>
+#include <openssl/hmac.h>
 #include "config/config.hpp"
 #include "security/crypto.hpp"
 
@@ -188,15 +190,7 @@ public:
             std::string webhookSecret = config::Config::getStripeWebhookSecret();
             
             // Compute expected signature using HMAC-SHA256
-            unsigned char hash[32];
-            unsigned int hashLen;
-            HMAC(EVP_sha256(),
-                 webhookSecret.c_str(), webhookSecret.length(),
-                 reinterpret_cast<const unsigned char*>(signedPayload.c_str()),
-                 signedPayload.length(),
-                 hash, &hashLen);
-            
-            std::string expectedSignature = bytesToHex(hash, hashLen);
+            std::string expectedSignature = security::Crypto::hmacSha256(webhookSecret, signedPayload);
             
             // Constant-time comparison
             if (!constantTimeCompare(signature, expectedSignature)) {
@@ -298,7 +292,7 @@ private:
         CURL* curl = curl_easy_init();
         if (!curl) return value;
         
-        char* encoded = curl_easy_escape(curl, value.c_str(), value.length());
+        char* encoded = curl_easy_escape(curl, value.c_str(), static_cast<int>(value.length()));
         std::string result(encoded);
         curl_free(encoded);
         curl_easy_cleanup(curl);

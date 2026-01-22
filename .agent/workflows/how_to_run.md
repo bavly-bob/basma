@@ -74,7 +74,10 @@ cmake --build build --config Release
 ## Step 4: Start the Server
 
 ```powershell
-# Run the executable
+# Run using the helper script (loads env vars automatically)
+.\run.ps1
+
+# Or run manually (ensure env vars are set)
 .\build\Release\basma_server.exe
 ```
 

@@ -7,6 +7,7 @@
 #include <openssl/evp.h>
 #include <openssl/rand.h>
 #include <openssl/sha.h>
+#include <openssl/hmac.h>
 #include <cstring>
 #include <vector>
 #include <stdexcept>
@@ -48,7 +49,7 @@ public:
         
         // Derive key using PBKDF2
         unsigned char hash[HASH_LENGTH];
-        if (PKCS5_PBKDF2_HMAC(password.c_str(), password.length(),
+        if (PKCS5_PBKDF2_HMAC(password.c_str(), static_cast<int>(password.length()),
                               salt, SALT_LENGTH,
                               PBKDF2_ITERATIONS,
                               EVP_sha256(),
@@ -86,8 +87,8 @@ public:
         
         // Compute hash of provided password
         unsigned char computedHash[HASH_LENGTH];
-        if (PKCS5_PBKDF2_HMAC(password.c_str(), password.length(),
-                              salt.data(), salt.size(),
+        if (PKCS5_PBKDF2_HMAC(password.c_str(), static_cast<int>(password.length()),
+                              salt.data(), static_cast<int>(salt.size()),
                               iterations,
                               EVP_sha256(),
                               HASH_LENGTH, computedHash) != 1) {
@@ -134,7 +135,7 @@ public:
             
             if (EVP_EncryptUpdate(ctx, ciphertext.data(), &len,
                                   reinterpret_cast<const unsigned char*>(plaintext.c_str()),
-                                  plaintext.length()) != 1) {
+                                  static_cast<int>(plaintext.length())) != 1) {
                 throw std::runtime_error("EVP_EncryptUpdate failed");
             }
             ciphertext_len = len;
@@ -203,7 +204,7 @@ public:
             }
             
             if (EVP_DecryptUpdate(ctx, plaintext.data(), &len,
-                                  ciphertext.data(), ciphertext.size()) != 1) {
+                                  ciphertext.data(), static_cast<int>(ciphertext.size())) != 1) {
                 throw std::runtime_error("EVP_DecryptUpdate failed");
             }
             plaintext_len = len;
@@ -233,7 +234,7 @@ public:
      */
     static std::string generateSecureToken(size_t length = 32) {
         std::vector<unsigned char> buffer(length);
-        if (RAND_bytes(buffer.data(), length) != 1) {
+        if (RAND_bytes(buffer.data(), static_cast<int>(length)) != 1) {
             throw std::runtime_error("Failed to generate secure token");
         }
         return bytesToHex(buffer.data(), length);
@@ -254,6 +255,23 @@ public:
         SHA256(reinterpret_cast<const unsigned char*>(input.c_str()), 
                input.length(), hash);
         return bytesToHex(hash, SHA256_DIGEST_LENGTH);
+    }
+
+    /**
+     * Compute HMAC-SHA256
+     * Returns: hex string
+     */
+    static std::string hmacSha256(const std::string& key, const std::string& data) {
+        unsigned char hash[EVP_MAX_MD_SIZE];
+        unsigned int len = 0;
+        
+        HMAC(EVP_sha256(),
+             key.c_str(), static_cast<int>(key.length()),
+             reinterpret_cast<const unsigned char*>(data.c_str()),
+             data.length(),
+             hash, &len);
+             
+        return bytesToHex(hash, len);
     }
 
 private:

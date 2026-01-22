@@ -1,87 +1,127 @@
 <#
 .SYNOPSIS
     Build script for Basma Center Booking Platform
-    
-.DESCRIPTION
-    This script automates the CMake configuration and build process.
-    It attempts to locate vcpkg and configure the project.
-    
-.EXAMPLE
-    .\build.ps1
 #>
 
-$ErrorActionPreference = "Stop"
+$ErrorActionPreference = 'Stop'
 
-function Write-Color($Text, $Color) {
+function Write-Color {
+    param($Text, $Color = 'White')
     Write-Host $Text -ForegroundColor $Color
 }
 
-# 1. Check for VCPKG
-$vcpkgPath = $env:VCPKG_ROOT
-if (-not $vcpkgPath) {
-    # Try common locations
-    $commonPaths = @("C:\vcpkg", "C:\src\vcpkg", "$env:USERPROFILE\vcpkg")
-    foreach ($path in $commonPaths) {
-        if (Test-Path "$path\scripts\buildsystems\vcpkg.cmake") {
-            $vcpkgPath = $path
-            break
-        }
+function Run-Cmd {
+    param($Exe, $ArgsList)
+    $CmdString = "$Exe $([string]::Join(' ', $ArgsList))"
+    Write-Color "Executing: $CmdString" 'Cyan'
+    
+    & $Exe @ArgsList
+    if ($LASTEXITCODE -ne 0) {
+        Write-Color "Command failed: $CmdString" 'Red'
+        exit $LASTEXITCODE
     }
 }
 
-if (-not $vcpkgPath) {
-    Write-Color "Error: vcpkg not found." "Red"
-    Write-Color "Please install vcpkg and set the VCPKG_ROOT environment variable." "Yellow"
-    Write-Color "Download from: https://github.com/microsoft/vcpkg" "Yellow"
-    Write-Color "Quick Setup:" "Cyan"
-    Write-Color "  git clone https://github.com/microsoft/vcpkg" "Cyan"
-    Write-Color "  .\vcpkg\bootstrap-vcpkg.bat" "Cyan"
+# Set working directory to script location
+$ScriptDir = Split-Path -Parent $MyInvocation.MyCommand.Definition
+Set-Location $ScriptDir
+
+# 1. Find vcpkg
+Write-Color "Locating vcpkg..." 'Cyan'
+$vcpkgExe = "vcpkg"
+$vcpkgRoot = $null
+
+$PossiblePaths = @(
+    "$env:VCPKG_ROOT\vcpkg.exe",
+    "C:\vcpkg\vcpkg.exe",
+    "$env:USERPROFILE\vcpkg\vcpkg.exe",
+    "$ScriptDir\vcpkg\vcpkg.exe"
+)
+
+foreach ($Path in $PossiblePaths) {
+    if (Test-Path $Path) {
+        $vcpkgExe = $Path
+        $vcpkgRoot = Split-Path -Parent $Path
+        break
+    }
+}
+
+if (-not $vcpkgRoot) {
+    # Check if vcpkg is in PATH
+    try {
+        $vcpkgPath = (Get-Command vcpkg -ErrorAction Stop).Source
+        $vcpkgExe = $vcpkgPath
+        $vcpkgRoot = Split-Path -Parent $vcpkgPath
+    }
+    catch {
+        Write-Color "Error: vcpkg not found. Please install vcpkg or set VCPKG_ROOT." 'Red'
+        exit 1
+    }
+}
+
+Write-Color "Using vcpkg at: $vcpkgExe" 'Green'
+
+# 2. Install Dependencies
+Write-Color "Installing dependencies..." 'Cyan'
+$Packages = @("crow", "mongo-cxx-driver", "openssl", "curl")
+$Triplet = "x64-windows"
+Run-Cmd $vcpkgExe @("install", $Packages, "--triplet", $Triplet)
+
+# 3. Configure CMake
+Write-Color "Configuring CMake..." 'Cyan'
+$Toolchain = "$vcpkgRoot\scripts\buildsystems\vcpkg.cmake"
+
+if (-not (Test-Path $Toolchain)) {
+    Write-Color "Error: Toolchain file not found at $Toolchain" 'Red'
     exit 1
 }
 
-Write-Color "Found vcpkg at: $vcpkgPath" "Green"
+$Generators = @(
+    "Visual Studio 17 2022",
+    "Visual Studio 16 2019",
+    "Visual Studio 15 2017",
+    "Ninja"
+)
 
-# 2. Setup Environment
-if (-not (Test-Path "config\.env")) {
-    Write-Color "Creating config\.env from template..." "Yellow"
-    Copy-Item "config\.env.example" "config\.env"
-    Write-Color "IMPORTANT: Please edit config\.env with your actual credentials!" "Red"
-}
-else {
-    Write-Color "Config file found." "Green"
+$Configured = $false
+
+foreach ($Gen in $Generators) {
+    Write-Color "Attempting generator: $Gen" 'Yellow'
+    
+    $CMakeArgs = @(
+        "-B", "build",
+        "-S", ".",
+        "-G", "$Gen",
+        "-DCMAKE_TOOLCHAIN_FILE=$Toolchain",
+        "-DVCPKG_TARGET_TRIPLET=$Triplet"
+    )
+    
+    if ($Gen -ne "Ninja") {
+        $CMakeArgs += "-A"
+        $CMakeArgs += "x64"
+    }
+
+    try {
+        Write-Color "Running CMake..." 'Cyan'
+        cmake @CMakeArgs
+        if ($LASTEXITCODE -eq 0) {
+            $Configured = $true
+            Write-Color "Configuration successful with $Gen" 'Green'
+            break
+        }
+    }
+    catch {
+        Write-Color "Generator $Gen failed." 'DarkGray'
+    }
 }
 
-# 2.5 Install Dependencies
-Write-Color "Installing dependencies..." "Cyan"
-$packages = "crow:x64-windows mongo-cxx-driver:x64-windows openssl:x64-windows curl:x64-windows"
-$installCmd = "$vcpkgPath\vcpkg install $packages"
-Invoke-Expression $installCmd
-if ($LASTEXITCODE -ne 0) {
-    Write-Color "Dependency installation failed. Please ensure Visual Studio C++ workload is installed." "Red"
-    exit 1
-}
-
-# 3. Configure with CMake
-Write-Color "Configuring CMake..." "Cyan"
-$toolchain = "$vcpkgPath\scripts\buildsystems\vcpkg.cmake"
-
-try {
-    cmake -B build -S . -DCMAKE_TOOLCHAIN_FILE="$toolchain" -DVCPKG_TARGET_TRIPLET=x64-windows
-}
-catch {
-    Write-Color "CMake configuration failed." "Red"
+if (-not $Configured) {
+    Write-Color "All generators failed. Please verify Visual Studio C++ workload is installed." 'Red'
     exit 1
 }
 
 # 4. Build
-Write-Color "Building Project..." "Cyan"
-try {
-    cmake --build build --config Release
-}
-catch {
-    Write-Color "Build failed." "Red"
-    exit 1
-}
+Write-Color "Building Project (Release)..." 'Cyan'
+Run-Cmd "cmake" @("--build", "build", "--config", "Release")
 
-Write-Color "Build Complete!" "Green"
-Write-Color "Run the server using: .\build\Release\basma_server.exe" "Cyan"
+Write-Color "Build Complete! Executable is in build/Release/" 'Green'

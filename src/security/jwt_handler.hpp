@@ -172,7 +172,7 @@ private:
         unsigned int hashLen;
         
         HMAC(EVP_sha256(),
-             secret.c_str(), secret.length(),
+             secret.c_str(), static_cast<int>(secret.length()),
              reinterpret_cast<const unsigned char*>(data.c_str()), data.length(),
              hash, &hashLen);
         
