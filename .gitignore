@@ -1,0 +1,43 @@
+# .gitignore for Basma Center Booking Platform
+
+# Build output
+build/
+out/
+cmake-build-*/
+*.o
+*.obj
+*.exe
+*.dll
+*.so
+*.dylib
+
+# IDE files
+# .vscode/
+.idea/
+*.swp
+*.swo
+*~
+
+# Environment and secrets - NEVER COMMIT!
+.env
+config/.env
+*.pem
+*.key
+*.crt
+certs/
+
+# Dependencies
+vendor/
+node_modules/
+
+# Logs
+*.log
+logs/
+
+# OS files
+.DS_Store
+Thumbs.db
+
+# Temporary files
+*.tmp
+*.temp

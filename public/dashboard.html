@@ -1,0 +1,268 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>لوحة التحكم | سنتر بسمة سوهاج</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="/css/styles.css">
+    <style>
+        .dashboard {
+            min-height: 100vh;
+            background: var(--gray-50);
+            padding-top: 80px;
+        }
+
+        .dashboard-header {
+            background: white;
+            padding: var(--space-xl) 0;
+            border-bottom: 1px solid var(--gray-200);
+            margin-bottom: var(--space-xl);
+        }
+
+        .welcome-text {
+            font-size: 1.5rem;
+            color: var(--gray-900);
+        }
+
+        .welcome-text span {
+            color: var(--primary-600);
+        }
+
+        .dashboard-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: var(--space-lg);
+        }
+
+        .dashboard-card {
+            background: white;
+            border-radius: var(--radius-xl);
+            padding: var(--space-xl);
+            box-shadow: var(--shadow-sm);
+        }
+
+        .card-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: var(--space-lg);
+        }
+
+        .card-title {
+            font-size: 1.125rem;
+            color: var(--gray-900);
+        }
+
+        .booking-item {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: var(--space-md);
+            border: 1px solid var(--gray-200);
+            border-radius: var(--radius-lg);
+            margin-bottom: var(--space-md);
+        }
+
+        .booking-info h4 {
+            color: var(--gray-900);
+            margin-bottom: var(--space-xs);
+        }
+
+        .booking-info p {
+            color: var(--gray-500);
+            font-size: 0.875rem;
+        }
+
+        .booking-status {
+            padding: 0.25rem 0.75rem;
+            border-radius: var(--radius-full);
+            font-size: 0.75rem;
+            font-weight: 600;
+        }
+
+        .status-pending {
+            background: #fef3c7;
+            color: #92400e;
+        }
+
+        .status-confirmed {
+            background: #d1fae5;
+            color: #065f46;
+        }
+
+        .status-completed {
+            background: #e0e7ff;
+            color: #3730a3;
+        }
+
+        .status-cancelled {
+            background: #fee2e2;
+            color: #991b1b;
+        }
+
+        .empty-state {
+            text-align: center;
+            padding: var(--space-2xl);
+            color: var(--gray-500);
+        }
+
+        .quick-actions {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: var(--space-md);
+        }
+
+        .quick-action {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            padding: var(--space-lg);
+            background: var(--gray-50);
+            border-radius: var(--radius-lg);
+            transition: all var(--transition-base);
+        }
+
+        .quick-action:hover {
+            background: var(--primary-50);
+        }
+
+        .quick-action-icon {
+            font-size: 2rem;
+            margin-bottom: var(--space-sm);
+        }
+    </style>
+</head>
+
+<body>
+    <!-- Navigation -->
+    <nav class="navbar scrolled" id="navbar">
+        <div class="nav-container">
+            <a href="/" class="nav-logo">
+                <span class="logo-arabic">سنتر بسمة</span>
+            </a>
+            <div class="nav-menu">
+                <a href="/" class="nav-link">الرئيسية</a>
+                <a href="/dashboard.html" class="nav-link active">لوحة التحكم</a>
+            </div>
+            <div class="nav-user">
+                <button class="btn btn-ghost" id="logoutBtn">خروج</button>
+            </div>
+        </div>
+    </nav>
+
+    <div class="dashboard">
+        <div class="dashboard-header">
+            <div class="container">
+                <h1 class="welcome-text">مرحباً، <span id="userName">...</span></h1>
+            </div>
+        </div>
+
+        <div class="container">
+            <div class="dashboard-grid">
+                <!-- Quick Actions -->
+                <div class="dashboard-card">
+                    <div class="card-header">
+                        <h2 class="card-title">إجراءات سريعة</h2>
+                    </div>
+                    <div class="quick-actions">
+                        <a href="/booking.html" class="quick-action">
+                            <span class="quick-action-icon">📅</span>
+                            <span>حجز جديد</span>
+                        </a>
+                        <a href="/profile.html" class="quick-action">
+                            <span class="quick-action-icon">👤</span>
+                            <span>الملف الشخصي</span>
+                        </a>
+                    </div>
+                </div>
+
+                <!-- Recent Bookings -->
+                <div class="dashboard-card" style="grid-column: span 2;">
+                    <div class="card-header">
+                        <h2 class="card-title">حجوزاتي</h2>
+                        <a href="/booking.html" class="btn btn-primary">حجز جديد</a>
+                    </div>
+                    <div id="bookingsList">
+                        <div class="empty-state">جاري التحميل...</div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script src="/js/api.js"></script>
+    <script src="/js/auth.js"></script>
+    <script>
+        // Require authentication
+        if (!AuthStore.isAuthenticated()) {
+            window.location.href = '/login.html?redirect=/dashboard.html';
+        }
+
+        const statusLabels = {
+            'pending': 'قيد الانتظار',
+            'confirmed': 'مؤكد',
+            'completed': 'مكتمل',
+            'cancelled': 'ملغي'
+        };
+
+        async function loadDashboard() {
+            // Set user name
+            const user = AuthStore.user;
+            if (user?.fullName) {
+                document.getElementById('userName').textContent = user.fullName;
+            }
+
+            // Load bookings
+            try {
+                const data = await API.getBookings(10);
+                const container = document.getElementById('bookingsList');
+
+                if (!data.bookings || data.bookings.length === 0) {
+                    container.innerHTML = `
+                        <div class="empty-state">
+                            <p>لا توجد حجوزات حتى الآن</p>
+                            <a href="/booking.html" class="btn btn-primary mt-lg">احجز الآن</a>
+                        </div>
+                    `;
+                    return;
+                }
+
+                container.innerHTML = data.bookings.map(booking => {
+                    const date = new Date(booking.bookingDate * 1000);
+                    const dateStr = date.toLocaleDateString('ar-EG', {
+                        weekday: 'long',
+                        year: 'numeric',
+                        month: 'long',
+                        day: 'numeric',
+                        hour: '2-digit',
+                        minute: '2-digit'
+                    });
+
+                    return `
+                        <div class="booking-item">
+                            <div class="booking-info">
+                                <h4>${booking.serviceName || booking.serviceType}</h4>
+                                <p>${dateStr}</p>
+                            </div>
+                            <span class="booking-status status-${booking.status}">
+                                ${statusLabels[booking.status] || booking.status}
+                            </span>
+                        </div>
+                    `;
+                }).join('');
+
+            } catch (error) {
+                document.getElementById('bookingsList').innerHTML = `
+                    <div class="empty-state text-error">حدث خطأ في تحميل الحجوزات</div>
+                `;
+            }
+        }
+
+        loadDashboard();
+    </script>
+</body>
+
+</html>

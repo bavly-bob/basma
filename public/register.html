@@ -1,0 +1,212 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>إنشاء حساب | سنتر بسمة سوهاج</title>
+    <meta name="description" content="إنشاء حساب جديد في سنتر د بسمة جميل سوهاج">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="/css/styles.css">
+    <style>
+        .auth-page {
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            background: var(--gradient-hero);
+            padding: var(--space-lg);
+        }
+
+        .auth-card {
+            background: white;
+            border-radius: var(--radius-2xl);
+            box-shadow: var(--shadow-xl);
+            width: 100%;
+            max-width: 480px;
+            padding: var(--space-2xl);
+        }
+
+        .auth-header {
+            text-align: center;
+            margin-bottom: var(--space-xl);
+        }
+
+        .auth-logo {
+            font-size: 1.5rem;
+            font-weight: 700;
+            color: var(--primary-600);
+            margin-bottom: var(--space-md);
+        }
+
+        .auth-title {
+            font-size: 1.5rem;
+            color: var(--gray-900);
+        }
+
+        .auth-footer {
+            text-align: center;
+            margin-top: var(--space-lg);
+            color: var(--gray-600);
+        }
+
+        .auth-footer a {
+            color: var(--primary-600);
+            font-weight: 600;
+        }
+
+        .btn-submit {
+            width: 100%;
+            padding: 1rem;
+        }
+
+        .password-requirements {
+            font-size: 0.8rem;
+            color: var(--gray-500);
+            margin-top: var(--space-xs);
+        }
+    </style>
+</head>
+
+<body>
+    <div class="auth-page">
+        <div class="auth-card">
+            <div class="auth-header">
+                <div class="auth-logo">سنتر بسمة</div>
+                <h1 class="auth-title">إنشاء حساب جديد</h1>
+            </div>
+
+            <div id="alertContainer"></div>
+
+            <form id="registerForm">
+                <div class="form-group">
+                    <label class="form-label" for="fullName">الاسم الكامل</label>
+                    <input type="text" id="fullName" name="fullName" class="form-input" placeholder="الاسم الكامل"
+                        required autocomplete="name">
+                </div>
+
+                <div class="form-group">
+                    <label class="form-label" for="email">البريد الإلكتروني</label>
+                    <input type="email" id="email" name="email" class="form-input" placeholder="example@email.com"
+                        required autocomplete="email">
+                </div>
+
+                <div class="form-group">
+                    <label class="form-label" for="phone">رقم الهاتف (اختياري)</label>
+                    <input type="tel" id="phone" name="phone" class="form-input" placeholder="+20 100 XXX XXXX"
+                        autocomplete="tel" dir="ltr">
+                </div>
+
+                <div class="form-group">
+                    <label class="form-label" for="password">كلمة المرور</label>
+                    <input type="password" id="password" name="password" class="form-input" placeholder="••••••••"
+                        required autocomplete="new-password">
+                    <p class="password-requirements">
+                        8 أحرف على الأقل، حرف كبير، حرف صغير، رقم، ورمز خاص
+                    </p>
+                </div>
+
+                <div class="form-group">
+                    <label class="form-label" for="confirmPassword">تأكيد كلمة المرور</label>
+                    <input type="password" id="confirmPassword" name="confirmPassword" class="form-input"
+                        placeholder="••••••••" required autocomplete="new-password">
+                </div>
+
+                <button type="submit" class="btn btn-primary btn-submit" id="submitBtn">
+                    <span id="btnText">إنشاء الحساب</span>
+                    <div id="btnSpinner" class="spinner hidden"></div>
+                </button>
+            </form>
+
+            <div class="auth-footer">
+                لديك حساب بالفعل؟ <a href="/login.html">تسجيل الدخول</a>
+            </div>
+        </div>
+    </div>
+
+    <script src="/js/api.js"></script>
+    <script src="/js/validation.js"></script>
+    <script>
+        // Redirect if already logged in
+        if (AuthStore.isAuthenticated()) {
+            window.location.href = '/dashboard.html';
+        }
+
+        const form = document.getElementById('registerForm');
+        const alertContainer = document.getElementById('alertContainer');
+        const submitBtn = document.getElementById('submitBtn');
+        const btnText = document.getElementById('btnText');
+        const btnSpinner = document.getElementById('btnSpinner');
+
+        function showAlert(message, type = 'error') {
+            alertContainer.innerHTML = `<div class="alert alert-${type}">${Validation.escapeHTML(message)}</div>`;
+        }
+
+        function setLoading(loading) {
+            submitBtn.disabled = loading;
+            btnText.classList.toggle('hidden', loading);
+            btnSpinner.classList.toggle('hidden', !loading);
+        }
+
+        form.addEventListener('submit', async function (e) {
+            e.preventDefault();
+
+            const fullName = document.getElementById('fullName').value.trim();
+            const email = document.getElementById('email').value.trim();
+            const phone = document.getElementById('phone').value.trim();
+            const password = document.getElementById('password').value;
+            const confirmPassword = document.getElementById('confirmPassword').value;
+
+            // Validate
+            if (!Validation.isValidFullName(fullName)) {
+                showAlert('الرجاء إدخال الاسم الكامل');
+                return;
+            }
+
+            if (!Validation.isValidEmail(email)) {
+                showAlert('الرجاء إدخال بريد إلكتروني صحيح');
+                return;
+            }
+
+            if (phone && !Validation.isValidPhone(phone)) {
+                showAlert('رقم الهاتف غير صحيح');
+                return;
+            }
+
+            const passwordError = Validation.getPasswordFeedback(password);
+            if (passwordError) {
+                showAlert(passwordError);
+                return;
+            }
+
+            if (password !== confirmPassword) {
+                showAlert('كلمة المرور غير متطابقة');
+                return;
+            }
+
+            setLoading(true);
+            alertContainer.innerHTML = '';
+
+            try {
+                await API.register(email, password, fullName, phone);
+                showAlert('تم إنشاء الحساب بنجاح! جاري التحويل...', 'success');
+                setTimeout(() => {
+                    window.location.href = '/dashboard.html';
+                }, 1000);
+
+            } catch (error) {
+                if (error.status === 409) {
+                    showAlert('البريد الإلكتروني مسجل بالفعل');
+                } else if (error.status === 429) {
+                    showAlert('محاولات كثيرة. يرجى الانتظار قليلاً');
+                } else {
+                    showAlert(error.message || 'حدث خطأ. يرجى المحاولة مرة أخرى');
+                }
+                setLoading(false);
+            }
+        });
+    </script>
+</body>
+
+</html>

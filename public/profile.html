@@ -1,0 +1,228 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>الملف الشخصي | سنتر بسمة سوهاج</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="/css/styles.css">
+    <style>
+        .profile-page {
+            min-height: 100vh;
+            background: var(--gray-50);
+            padding-top: 80px;
+        }
+
+        .profile-container {
+            max-width: 600px;
+            margin: 0 auto;
+            padding: var(--space-xl);
+        }
+
+        .profile-header {
+            text-align: center;
+            margin-bottom: var(--space-2xl);
+        }
+
+        .profile-avatar {
+            width: 100px;
+            height: 100px;
+            background: var(--primary-500);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin: 0 auto var(--space-lg);
+            font-size: 2.5rem;
+            color: white;
+        }
+
+        .profile-card {
+            background: white;
+            border-radius: var(--radius-xl);
+            padding: var(--space-2xl);
+            box-shadow: var(--shadow-md);
+            margin-bottom: var(--space-xl);
+        }
+
+        .profile-card h2 {
+            margin-bottom: var(--space-lg);
+            color: var(--gray-900);
+            font-size: 1.25rem;
+        }
+
+        .divider {
+            height: 1px;
+            background: var(--gray-200);
+            margin: var(--space-xl) 0;
+        }
+
+        .btn-block {
+            width: 100%;
+        }
+    </style>
+</head>
+
+<body>
+    <nav class="navbar scrolled" id="navbar">
+        <div class="nav-container">
+            <a href="/" class="nav-logo"><span class="logo-arabic">سنتر بسمة</span></a>
+            <div class="nav-menu">
+                <a href="/" class="nav-link">الرئيسية</a>
+                <a href="/dashboard.html" class="nav-link">لوحة التحكم</a>
+                <a href="/profile.html" class="nav-link active">الملف الشخصي</a>
+            </div>
+            <div class="nav-user"><button class="btn btn-ghost" id="logoutBtn">خروج</button></div>
+        </div>
+    </nav>
+
+    <div class="profile-page">
+        <div class="profile-container">
+            <div class="profile-header">
+                <div class="profile-avatar">👤</div>
+                <h1 id="profileName">...</h1>
+            </div>
+
+            <div id="alertContainer"></div>
+
+            <!-- Profile Info -->
+            <div class="profile-card">
+                <h2>المعلومات الشخصية</h2>
+                <form id="profileForm">
+                    <div class="form-group">
+                        <label class="form-label">الاسم الكامل</label>
+                        <input type="text" id="fullName" name="fullName" class="form-input" required>
+                    </div>
+                    <div class="form-group">
+                        <label class="form-label">البريد الإلكتروني</label>
+                        <input type="email" id="email" name="email" class="form-input" disabled>
+                    </div>
+                    <div class="form-group">
+                        <label class="form-label">رقم الهاتف</label>
+                        <input type="tel" id="phone" name="phone" class="form-input" dir="ltr">
+                    </div>
+                    <button type="submit" class="btn btn-primary btn-block">حفظ التغييرات</button>
+                </form>
+            </div>
+
+            <!-- Change Password -->
+            <div class="profile-card">
+                <h2>تغيير كلمة المرور</h2>
+                <form id="passwordForm">
+                    <div class="form-group">
+                        <label class="form-label">كلمة المرور الحالية</label>
+                        <input type="password" id="currentPassword" name="currentPassword" class="form-input" required>
+                    </div>
+                    <div class="form-group">
+                        <label class="form-label">كلمة المرور الجديدة</label>
+                        <input type="password" id="newPassword" name="newPassword" class="form-input" required>
+                    </div>
+                    <div class="form-group">
+                        <label class="form-label">تأكيد كلمة المرور الجديدة</label>
+                        <input type="password" id="confirmPassword" name="confirmPassword" class="form-input" required>
+                    </div>
+                    <button type="submit" class="btn btn-outline btn-block">تغيير كلمة المرور</button>
+                </form>
+            </div>
+        </div>
+    </div>
+
+    <script src="/js/api.js"></script>
+    <script src="/js/auth.js"></script>
+    <script src="/js/validation.js"></script>
+    <script>
+        if (!AuthStore.isAuthenticated()) {
+            window.location.href = '/login.html?redirect=/profile.html';
+        }
+
+        const alertContainer = document.getElementById('alertContainer');
+
+        function showAlert(message, type = 'error') {
+            alertContainer.innerHTML = `<div class="alert alert-${type}">${Validation.escapeHTML(message)}</div>`;
+            setTimeout(() => alertContainer.innerHTML = '', 5000);
+        }
+
+        // Load profile
+        async function loadProfile() {
+            try {
+                const user = await API.getProfile();
+                document.getElementById('profileName').textContent = user.fullName || user.email;
+                document.getElementById('fullName').value = user.fullName || '';
+                document.getElementById('email').value = user.email || '';
+                document.getElementById('phone').value = user.phone || '';
+            } catch (error) {
+                showAlert('حدث خطأ في تحميل البيانات');
+            }
+        }
+
+        // Update profile
+        document.getElementById('profileForm').addEventListener('submit', async function (e) {
+            e.preventDefault();
+
+            const fullName = document.getElementById('fullName').value.trim();
+            const phone = document.getElementById('phone').value.trim();
+
+            if (!Validation.isValidFullName(fullName)) {
+                showAlert('الرجاء إدخال اسم صحيح');
+                return;
+            }
+
+            if (phone && !Validation.isValidPhone(phone)) {
+                showAlert('رقم الهاتف غير صحيح');
+                return;
+            }
+
+            try {
+                await API.updateProfile({ fullName, phone });
+                showAlert('تم تحديث البيانات بنجاح', 'success');
+                document.getElementById('profileName').textContent = fullName;
+
+                // Update local storage
+                const user = AuthStore.user;
+                user.fullName = fullName;
+                user.phone = phone;
+                localStorage.setItem('basma_user', JSON.stringify(user));
+            } catch (error) {
+                showAlert(error.message || 'حدث خطأ');
+            }
+        });
+
+        // Change password
+        document.getElementById('passwordForm').addEventListener('submit', async function (e) {
+            e.preventDefault();
+
+            const currentPassword = document.getElementById('currentPassword').value;
+            const newPassword = document.getElementById('newPassword').value;
+            const confirmPassword = document.getElementById('confirmPassword').value;
+
+            const passwordError = Validation.getPasswordFeedback(newPassword);
+            if (passwordError) {
+                showAlert(passwordError);
+                return;
+            }
+
+            if (newPassword !== confirmPassword) {
+                showAlert('كلمة المرور غير متطابقة');
+                return;
+            }
+
+            try {
+                await API.changePassword(currentPassword, newPassword);
+                showAlert('تم تغيير كلمة المرور بنجاح', 'success');
+                document.getElementById('passwordForm').reset();
+            } catch (error) {
+                if (error.status === 401) {
+                    showAlert('كلمة المرور الحالية غير صحيحة');
+                } else {
+                    showAlert(error.message || 'حدث خطأ');
+                }
+            }
+        });
+
+        loadProfile();
+    </script>
+</body>
+
+</html>

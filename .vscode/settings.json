@@ -1,0 +1,17 @@
+{
+    "cmake.configureSettings": {
+        "CMAKE_TOOLCHAIN_FILE": "C:/vcpkg/scripts/buildsystems/vcpkg.cmake",
+        "VCPKG_TARGET_TRIPLET": "x64-windows"
+    },
+    "cmake.buildDirectory": "${workspaceFolder}/build",
+    "files.associations": {
+        "iostream": "cpp",
+        "ostream": "cpp",
+        "*.hpp": "cpp",
+        "memory": "cpp",
+        "string": "cpp",
+        "vector": "cpp",
+        "system_clock": "cpp",
+        "chrono": "cpp"
+    }
+}

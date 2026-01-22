@@ -1,0 +1,327 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>لوحة الإدارة | سنتر بسمة سوهاج</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="/css/styles.css">
+    <style>
+        .admin-page {
+            min-height: 100vh;
+            background: var(--gray-50);
+            padding-top: 80px;
+        }
+
+        .admin-header {
+            background: white;
+            padding: var(--space-xl) 0;
+            border-bottom: 1px solid var(--gray-200);
+            margin-bottom: var(--space-xl);
+        }
+
+        .admin-title {
+            font-size: 1.5rem;
+            color: var(--gray-900);
+        }
+
+        .stats-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: var(--space-lg);
+            margin-bottom: var(--space-2xl);
+        }
+
+        .stat-card {
+            background: white;
+            border-radius: var(--radius-xl);
+            padding: var(--space-xl);
+            box-shadow: var(--shadow-sm);
+            text-align: center;
+        }
+
+        .stat-value {
+            font-size: 2.5rem;
+            font-weight: 700;
+            color: var(--primary-600);
+        }
+
+        .stat-label {
+            color: var(--gray-500);
+        }
+
+        .bookings-table {
+            width: 100%;
+            background: white;
+            border-radius: var(--radius-xl);
+            overflow: hidden;
+            box-shadow: var(--shadow-sm);
+        }
+
+        .bookings-table th,
+        .bookings-table td {
+            padding: var(--space-md) var(--space-lg);
+            text-align: right;
+            border-bottom: 1px solid var(--gray-200);
+        }
+
+        .bookings-table th {
+            background: var(--gray-50);
+            font-weight: 600;
+            color: var(--gray-700);
+        }
+
+        .bookings-table tr:hover {
+            background: var(--gray-50);
+        }
+
+        .status-badge {
+            padding: 0.25rem 0.75rem;
+            border-radius: var(--radius-full);
+            font-size: 0.75rem;
+            font-weight: 600;
+        }
+
+        .status-pending {
+            background: #fef3c7;
+            color: #92400e;
+        }
+
+        .status-confirmed {
+            background: #d1fae5;
+            color: #065f46;
+        }
+
+        .status-completed {
+            background: #e0e7ff;
+            color: #3730a3;
+        }
+
+        .status-cancelled {
+            background: #fee2e2;
+            color: #991b1b;
+        }
+
+        .filter-bar {
+            display: flex;
+            gap: var(--space-md);
+            margin-bottom: var(--space-lg);
+            flex-wrap: wrap;
+        }
+
+        .filter-select {
+            padding: 0.5rem 1rem;
+            border: 1px solid var(--gray-300);
+            border-radius: var(--radius-md);
+            font-family: var(--font-arabic);
+        }
+
+        .action-btn {
+            padding: 0.25rem 0.5rem;
+            font-size: 0.75rem;
+            border: none;
+            border-radius: var(--radius-sm);
+            cursor: pointer;
+        }
+
+        .action-btn.confirm {
+            background: var(--success);
+            color: white;
+        }
+
+        .action-btn.complete {
+            background: var(--info);
+            color: white;
+        }
+
+        .action-btn.cancel {
+            background: var(--error);
+            color: white;
+        }
+    </style>
+</head>
+
+<body>
+    <nav class="navbar scrolled">
+        <div class="nav-container">
+            <a href="/" class="nav-logo"><span class="logo-arabic">سنتر بسمة - الإدارة</span></a>
+            <div class="nav-menu">
+                <a href="/admin/" class="nav-link active">الحجوزات</a>
+                <a href="/" class="nav-link">الموقع</a>
+            </div>
+            <div class="nav-user"><button class="btn btn-ghost" id="logoutBtn">خروج</button></div>
+        </div>
+    </nav>
+
+    <div class="admin-page">
+        <div class="admin-header">
+            <div class="container">
+                <h1 class="admin-title">لوحة إدارة الحجوزات</h1>
+            </div>
+        </div>
+
+        <div class="container">
+            <!-- Stats -->
+            <div class="stats-grid">
+                <div class="stat-card">
+                    <div class="stat-value" id="statPending">-</div>
+                    <div class="stat-label">قيد الانتظار</div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-value" id="statConfirmed">-</div>
+                    <div class="stat-label">مؤكد</div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-value" id="statToday">-</div>
+                    <div class="stat-label">حجوزات اليوم</div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-value" id="statTotal">-</div>
+                    <div class="stat-label">إجمالي الحجوزات</div>
+                </div>
+            </div>
+
+            <!-- Filters -->
+            <div class="filter-bar">
+                <select id="statusFilter" class="filter-select">
+                    <option value="">جميع الحالات</option>
+                    <option value="pending">قيد الانتظار</option>
+                    <option value="confirmed">مؤكد</option>
+                    <option value="completed">مكتمل</option>
+                    <option value="cancelled">ملغي</option>
+                </select>
+                <button class="btn btn-primary" id="newBookingBtn">حجز جديد</button>
+            </div>
+
+            <!-- Bookings Table -->
+            <table class="bookings-table">
+                <thead>
+                    <tr>
+                        <th>الخدمة</th>
+                        <th>العميل</th>
+                        <th>التاريخ</th>
+                        <th>النوع</th>
+                        <th>الحالة</th>
+                        <th>الإجراءات</th>
+                    </tr>
+                </thead>
+                <tbody id="bookingsBody">
+                    <tr>
+                        <td colspan="6" class="text-center">جاري التحميل...</td>
+                    </tr>
+                </tbody>
+            </table>
+        </div>
+    </div>
+
+    <script src="/js/api.js"></script>
+    <script src="/js/auth.js"></script>
+    <script>
+        // Require admin/receptionist role
+        if (!AuthStore.isAuthenticated()) {
+            window.location.href = '/login.html?redirect=/admin/';
+        }
+
+        const user = AuthStore.user;
+        if (user && user.role !== 'admin' && user.role !== 'receptionist') {
+            alert('غير مصرح لك بدخول هذه الصفحة');
+            window.location.href = '/dashboard.html';
+        }
+
+        const statusLabels = {
+            'pending': 'قيد الانتظار',
+            'confirmed': 'مؤكد',
+            'completed': 'مكتمل',
+            'cancelled': 'ملغي'
+        };
+
+        const typeLabels = {
+            'online': 'أونلاين',
+            'in-person': 'حضوري'
+        };
+
+        async function loadBookings(status = '') {
+            try {
+                const data = await API.getAllBookings(100, 0, status);
+                const tbody = document.getElementById('bookingsBody');
+
+                if (!data.bookings || data.bookings.length === 0) {
+                    tbody.innerHTML = '<tr><td colspan="6" class="text-center">لا توجد حجوزات</td></tr>';
+                    return;
+                }
+
+                // Calculate stats
+                let pending = 0, confirmed = 0, today = 0;
+                const todayDate = new Date().toDateString();
+
+                data.bookings.forEach(b => {
+                    if (b.status === 'pending') pending++;
+                    if (b.status === 'confirmed') confirmed++;
+                    if (new Date(b.bookingDate * 1000).toDateString() === todayDate) today++;
+                });
+
+                document.getElementById('statPending').textContent = pending;
+                document.getElementById('statConfirmed').textContent = confirmed;
+                document.getElementById('statToday').textContent = today;
+                document.getElementById('statTotal').textContent = data.bookings.length;
+
+                tbody.innerHTML = data.bookings.map(b => {
+                    const date = new Date(b.bookingDate * 1000);
+                    const dateStr = date.toLocaleDateString('ar-EG', {
+                        month: 'short', day: 'numeric', hour: '2-digit', minute: '2-digit'
+                    });
+
+                    let actions = '';
+                    if (b.status === 'pending') {
+                        actions = `<button class="action-btn confirm" onclick="updateStatus('${b.id}', 'confirmed')">تأكيد</button>`;
+                    } else if (b.status === 'confirmed') {
+                        actions = `<button class="action-btn complete" onclick="updateStatus('${b.id}', 'completed')">اكتمل</button>`;
+                    }
+                    if (b.status !== 'cancelled' && b.status !== 'completed') {
+                        actions += ` <button class="action-btn cancel" onclick="updateStatus('${b.id}', 'cancelled')">إلغاء</button>`;
+                    }
+
+                    return `
+                        <tr>
+                            <td>${b.serviceName || b.serviceType}</td>
+                            <td>${b.userId}</td>
+                            <td>${dateStr}</td>
+                            <td>${typeLabels[b.bookingType] || b.bookingType}</td>
+                            <td><span class="status-badge status-${b.status}">${statusLabels[b.status]}</span></td>
+                            <td>${actions}</td>
+                        </tr>
+                    `;
+                }).join('');
+
+            } catch (error) {
+                document.getElementById('bookingsBody').innerHTML =
+                    '<tr><td colspan="6" class="text-center text-error">حدث خطأ في تحميل البيانات</td></tr>';
+            }
+        }
+
+        async function updateStatus(bookingId, newStatus) {
+            if (!confirm(`هل تريد تغيير الحالة إلى "${statusLabels[newStatus]}"؟`)) return;
+
+            try {
+                await API.updateBookingStatus(bookingId, newStatus);
+                loadBookings(document.getElementById('statusFilter').value);
+            } catch (error) {
+                alert('حدث خطأ: ' + (error.message || 'Unknown'));
+            }
+        }
+
+        document.getElementById('statusFilter').addEventListener('change', function () {
+            loadBookings(this.value);
+        });
+
+        document.getElementById('newBookingBtn').addEventListener('click', function () {
+            alert('سيتم إضافة نموذج الحجز الجديد قريباً');
+        });
+
+        loadBookings();
+    </script>
+</body>
+
+</html>
