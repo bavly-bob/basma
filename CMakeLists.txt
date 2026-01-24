@@ -23,6 +23,9 @@ endif()
 # This is passed as a preprocessor definition to compiler toolchains.
 add_compile_definitions(_WIN32_WINNT=0x0A00)
 
+# Enable SSL support in Crow
+add_compile_definitions(CROW_ENABLE_SSL)
+
 # Find required packages (vcpkg toolchain will set search paths)
 find_package(OpenSSL REQUIRED)
 find_package(CURL REQUIRED)

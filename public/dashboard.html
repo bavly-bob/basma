@@ -1,268 +1,528 @@
 <!DOCTYPE html>
-<html lang="ar" dir="rtl">
+<html lang="en">
 
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>لوحة التحكم | سنتر بسمة سوهاج</title>
+    <title>Dashboard | Basma Center</title>
     <link rel="preconnect" href="https://fonts.googleapis.com">
-    <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link
+        href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;500;600;700&family=Inter:wght@400;500;600;700&display=swap"
+        rel="stylesheet">
     <link rel="stylesheet" href="/css/styles.css">
     <style>
-        .dashboard {
-            min-height: 100vh;
-            background: var(--gray-50);
-            padding-top: 80px;
-        }
-
         .dashboard-header {
-            background: white;
-            padding: var(--space-xl) 0;
-            border-bottom: 1px solid var(--gray-200);
-            margin-bottom: var(--space-xl);
+            background: linear-gradient(135deg, var(--primary-600), var(--primary-800));
+            color: white;
+            padding: 3rem 0;
+            margin-bottom: 3rem;
         }
 
-        .welcome-text {
-            font-size: 1.5rem;
-            color: var(--gray-900);
+        .dashboard-header h1 {
+            font-size: 2rem;
+            margin-bottom: 0.5rem;
         }
 
-        .welcome-text span {
-            color: var(--primary-600);
+        .dashboard-header p {
+            color: var(--primary-100);
+            font-size: 1.05rem;
         }
 
         .dashboard-grid {
             display: grid;
-            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
-            gap: var(--space-lg);
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 2rem;
+            margin-bottom: 3rem;
         }
 
-        .dashboard-card {
+        .stat-card {
             background: white;
-            border-radius: var(--radius-xl);
-            padding: var(--space-xl);
-            box-shadow: var(--shadow-sm);
-        }
-
-        .card-header {
-            display: flex;
-            justify-content: space-between;
-            align-items: center;
-            margin-bottom: var(--space-lg);
-        }
-
-        .card-title {
-            font-size: 1.125rem;
-            color: var(--gray-900);
-        }
-
-        .booking-item {
-            display: flex;
-            justify-content: space-between;
-            align-items: center;
-            padding: var(--space-md);
-            border: 1px solid var(--gray-200);
             border-radius: var(--radius-lg);
-            margin-bottom: var(--space-md);
+            padding: 2rem;
+            border: 1px solid var(--border-color);
+            box-shadow: var(--shadow-md);
+            transition: all 0.3s ease;
         }
 
-        .booking-info h4 {
-            color: var(--gray-900);
-            margin-bottom: var(--space-xs);
+        .stat-card:hover {
+            transform: translateY(-4px);
+            box-shadow: var(--shadow-lg);
         }
 
-        .booking-info p {
-            color: var(--gray-500);
-            font-size: 0.875rem;
+        .stat-icon {
+            font-size: 2.5rem;
+            margin-bottom: 1rem;
         }
 
-        .booking-status {
-            padding: 0.25rem 0.75rem;
-            border-radius: var(--radius-full);
-            font-size: 0.75rem;
+        .stat-value {
+            font-size: 1.75rem;
+            font-weight: 700;
+            color: var(--primary-600);
+            margin-bottom: 0.25rem;
+        }
+
+        .stat-label {
+            font-size: 0.95rem;
+            color: var(--slate-600);
+        }
+
+        .booking-card {
+            background: white;
+            border-radius: var(--radius-lg);
+            padding: 1.5rem;
+            border-left: 4px solid var(--primary-600);
+            margin-bottom: 1.5rem;
+            box-shadow: var(--shadow-md);
+            transition: all 0.3s ease;
+        }
+
+        .booking-card:hover {
+            box-shadow: var(--shadow-lg);
+            transform: translateX(4px);
+        }
+
+        .booking-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: start;
+            margin-bottom: 1rem;
+        }
+
+        .booking-title {
+            font-size: 1.1rem;
+            font-weight: 600;
+            color: var(--slate-900);
+        }
+
+        .booking-badge {
+            padding: 0.4rem 0.8rem;
+            border-radius: 9999px;
+            font-size: 0.8rem;
             font-weight: 600;
         }
 
-        .status-pending {
+        .badge-confirmed {
+            background: #dcfce7;
+            color: #166534;
+        }
+
+        .badge-pending {
             background: #fef3c7;
             color: #92400e;
         }
 
-        .status-confirmed {
-            background: #d1fae5;
-            color: #065f46;
-        }
-
-        .status-completed {
-            background: #e0e7ff;
-            color: #3730a3;
-        }
-
-        .status-cancelled {
-            background: #fee2e2;
-            color: #991b1b;
-        }
-
-        .empty-state {
-            text-align: center;
-            padding: var(--space-2xl);
-            color: var(--gray-500);
-        }
-
-        .quick-actions {
+        .booking-details {
             display: grid;
-            grid-template-columns: repeat(2, 1fr);
-            gap: var(--space-md);
+            grid-template-columns: 1fr 1fr;
+            gap: 1rem;
+            margin: 1rem 0;
+            font-size: 0.9rem;
         }
 
-        .quick-action {
+        .booking-detail {
+            color: var(--slate-700);
+        }
+
+        .booking-detail strong {
+            color: var(--slate-900);
+            display: block;
+            margin-bottom: 0.25rem;
+        }
+
+        .action-buttons {
             display: flex;
-            flex-direction: column;
-            align-items: center;
-            padding: var(--space-lg);
-            background: var(--gray-50);
-            border-radius: var(--radius-lg);
-            transition: all var(--transition-base);
+            gap: 1rem;
+            margin-top: 1rem;
         }
 
-        .quick-action:hover {
-            background: var(--primary-50);
+        .action-buttons .btn {
+            flex: 1;
+            font-size: 0.9rem;
+            padding: 0.6rem 1rem;
         }
 
-        .quick-action-icon {
-            font-size: 2rem;
-            margin-bottom: var(--space-sm);
+        @media (max-width: 768px) {
+            .dashboard-header h1 {
+                font-size: 1.5rem;
+            }
+
+            .dashboard-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .booking-details {
+                grid-template-columns: 1fr;
+            }
+
+            .action-buttons {
+                flex-direction: column;
+            }
         }
     </style>
 </head>
 
 <body>
-    <!-- Navigation -->
-    <nav class="navbar scrolled" id="navbar">
-        <div class="nav-container">
-            <a href="/" class="nav-logo">
-                <span class="logo-arabic">سنتر بسمة</span>
+    <!-- Navbar -->
+    <nav class="navbar">
+        <div class="container flex-between">
+            <a href="/" class="navbar-brand">
+                <span style="font-size: 1.5rem;">🏥</span>
+                Basma Center
             </a>
-            <div class="nav-menu">
-                <a href="/" class="nav-link">الرئيسية</a>
-                <a href="/dashboard.html" class="nav-link active">لوحة التحكم</a>
-            </div>
-            <div class="nav-user">
-                <button class="btn btn-ghost" id="logoutBtn">خروج</button>
+            <div class="navbar-nav">
+                <a href="/index.html" class="nav-link">Home</a>
+                <a href="/about.html" class="nav-link">About</a>
+                <a href="/services.html" class="nav-link">Services</a>
+                <a href="/dashboard.html" class="nav-link active">Dashboard</a>
+                <button id="logoutBtn" class="btn btn-secondary btn-sm">Logout</button>
             </div>
         </div>
     </nav>
 
-    <div class="dashboard">
-        <div class="dashboard-header">
-            <div class="container">
-                <h1 class="welcome-text">مرحباً، <span id="userName">...</span></h1>
-            </div>
-        </div>
-
+    <!-- Header -->
+    <section class="dashboard-header">
         <div class="container">
-            <div class="dashboard-grid">
-                <!-- Quick Actions -->
-                <div class="dashboard-card">
-                    <div class="card-header">
-                        <h2 class="card-title">إجراءات سريعة</h2>
-                    </div>
-                    <div class="quick-actions">
-                        <a href="/booking.html" class="quick-action">
-                            <span class="quick-action-icon">📅</span>
-                            <span>حجز جديد</span>
-                        </a>
-                        <a href="/profile.html" class="quick-action">
-                            <span class="quick-action-icon">👤</span>
-                            <span>الملف الشخصي</span>
-                        </a>
-                    </div>
-                </div>
+            <h1>Welcome, <span id="userName" style="color: white;">...</span>! 👋</h1>
+            <p>Manage your appointments and health records</p>
+        </div>
+    </section>
 
-                <!-- Recent Bookings -->
-                <div class="dashboard-card" style="grid-column: span 2;">
-                    <div class="card-header">
-                        <h2 class="card-title">حجوزاتي</h2>
-                        <a href="/booking.html" class="btn btn-primary">حجز جديد</a>
-                    </div>
-                    <div id="bookingsList">
-                        <div class="empty-state">جاري التحميل...</div>
-                    </div>
-                </div>
+    <!-- Main Content -->
+    <main class="container" style="max-width: 1000px;">
+        <!-- Statistics -->
+        <div class="dashboard-grid">
+            <div class="stat-card">
+                <div class="stat-icon">📅</div>
+                <div class="stat-value" id="upcomingCount">0</div>
+                <div class="stat-label">Upcoming Appointments</div>
+            </div>
+
+            <div class="stat-card">
+                <div class="stat-icon">✅</div>
+                <div class="stat-value" id="completedCount">0</div>
+                <div class="stat-label">Completed Sessions</div>
+            </div>
+
+            <div class="stat-card">
+                <div class="stat-icon">💳</div>
+                <div class="stat-value" id="totalSpent">0 ج.م</div>
+                <div class="stat-label">Total Spent</div>
+            </div>
+
+            <div class="stat-card">
+                <div class="stat-icon">⭐</div>
+                <div class="stat-value">4.9</div>
+                <div class="stat-label">Your Rating</div>
             </div>
         </div>
-    </div>
 
+        <!-- Quick Actions -->
+        <section style="margin-bottom: 3rem;">
+            <h2 style="margin-bottom: 1.5rem; font-size: 1.5rem;">Quick Actions</h2>
+            <div class="grid" style="grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 1.5rem;">
+                <a href="/booking.html" class="card"
+                    style="text-align: center; padding: 2rem; cursor: pointer; transition: all 0.3s ease;">
+                    <div style="font-size: 2.5rem; margin-bottom: 1rem;">📅</div>
+                    <h3 style="margin-bottom: 0.5rem;">Book Appointment</h3>
+                    <p style="margin: 0; color: var(--slate-600); font-size: 0.9rem;">Schedule a new appointment</p>
+                </a>
+
+                <a href="/profile.html" class="card"
+                    style="text-align: center; padding: 2rem; cursor: pointer; transition: all 0.3s ease;">
+                    <div style="font-size: 2.5rem; margin-bottom: 1rem;">👤</div>
+                    <h3 style="margin-bottom: 0.5rem;">My Profile</h3>
+                    <p style="margin: 0; color: var(--slate-600); font-size: 0.9rem;">View & edit profile</p>
+                </a>
+
+                <a href="/services.html" class="card"
+                    style="text-align: center; padding: 2rem; cursor: pointer; transition: all 0.3s ease;">
+                    <div style="font-size: 2.5rem; margin-bottom: 1rem;">🏥</div>
+                    <h3 style="margin-bottom: 0.5rem;">Our Services</h3>
+                    <p style="margin: 0; color: var(--slate-600); font-size: 0.9rem;">Explore all services</p>
+                </a>
+
+                <a href="/contact.html" class="card"
+                    style="text-align: center; padding: 2rem; cursor: pointer; transition: all 0.3s ease;">
+                    <div style="font-size: 2.5rem; margin-bottom: 1rem;">📞</div>
+                    <h3 style="margin-bottom: 0.5rem;">Contact Us</h3>
+                    <p style="margin: 0; color: var(--slate-600); font-size: 0.9rem;">Get in touch</p>
+                </a>
+            </div>
+        </section>
+
+        <!-- Upcoming Appointments -->
+        <section style="margin-bottom: 3rem;">
+            <h2 style="margin-bottom: 1.5rem; font-size: 1.5rem;">Upcoming Appointments</h2>
+            <div id="appointmentsList">
+                <p style="text-align: center; color: var(--slate-600);">Loading appointments...</p>
+            </div>
+        </section>
+
+        <!-- Footer CTA -->
+        <section
+            style="text-align: center; padding: 2rem; background: linear-gradient(135deg, var(--primary-50), #f1f5f9); border-radius: var(--radius-lg); margin-bottom: 3rem;">
+            <h3 style="margin-bottom: 1rem;">Need Help?</h3>
+            <p style="color: var(--slate-700); margin-bottom: 1.5rem;">
+                Our team is here to help. Contact us anytime for any questions or concerns.
+            </p>
+            <a href="/contact.html" class="btn btn-primary">Get Support</a>
+        </section>
+    </main>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="container grid" style="grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));">
+            <div>
+                <h3 class="mb-md">Basma Center</h3>
+                <p style="color: var(--slate-400); max-width: 300px;">
+                    Your trusted partner in health and rehabilitation, providing professional medical services in Sohag.
+                </p>
+            </div>
+
+            <div>
+                <h3 class="mb-md">Quick Links</h3>
+                <ul class="footer-links">
+                    <li><a href="/index.html">Home</a></li>
+                    <li><a href="/about.html">About Us</a></li>
+                    <li><a href="/services.html">Our Services</a></li>
+                    <li><a href="/booking.html">Book Appointment</a></li>
+                    <li><a href="/contact.html">Contact Us</a></li>
+                </ul>
+            </div>
+
+            <div>
+                <h3 class="mb-md">Contact Info</h3>
+                <ul class="footer-links">
+                    <li class="flex gap-sm"><span style="color: var(--primary-400);">📍</span> Sohag, Egypt</li>
+                    <li class="flex gap-sm"><span style="color: var(--primary-400);">📧</span> info@basmacenter.com</li>
+                    <li class="flex gap-sm"><span style="color: var(--primary-400);">📞</span> +20 100 123 4567</li>
+                </ul>
+            </div>
+        </div>
+
+        <div class="footer-bottom container">
+            <p>© 2026 Basma Center. Dedicated to your recovery and well-being.</p>
+        </div>
+    </footer>
+
+    <!-- Scripts -->
     <script src="/js/api.js"></script>
-    <script src="/js/auth.js"></script>
+    <script src="/js/ui-feedback.js"></script>
+    <script src="/js/api-error-handler.js"></script>
     <script>
-        // Require authentication
+        // Check authentication
         if (!AuthStore.isAuthenticated()) {
-            window.location.href = '/login.html?redirect=/dashboard.html';
+            window.location.href = '/login.html';
         }
 
-        const statusLabels = {
-            'pending': 'قيد الانتظار',
-            'confirmed': 'مؤكد',
-            'completed': 'مكتمل',
-            'cancelled': 'ملغي'
-        };
+        // Display user name
+        document.getElementById('userName').textContent = AuthStore.user?.email || 'User';
 
-        async function loadDashboard() {
-            // Set user name
-            const user = AuthStore.user;
-            if (user?.fullName) {
-                document.getElementById('userName').textContent = user.fullName;
-            }
-
-            // Load bookings
+        // Load appointments
+        async function loadAppointments() {
             try {
-                const data = await API.getBookings(10);
-                const container = document.getElementById('bookingsList');
+                const bookings = await API.getBookings(10, 0);
+                const appointmentsList = document.getElementById('appointmentsList');
 
-                if (!data.bookings || data.bookings.length === 0) {
-                    container.innerHTML = `
-                        <div class="empty-state">
-                            <p>لا توجد حجوزات حتى الآن</p>
-                            <a href="/booking.html" class="btn btn-primary mt-lg">احجز الآن</a>
+                if (!bookings.data || bookings.data.length === 0) {
+                    appointmentsList.innerHTML = `
+                        <div class="card" style="text-align: center; padding: 2rem;">
+                            <p style="color: var(--slate-600); margin-bottom: 1.5rem;">
+                                No appointments scheduled yet.
+                            </p>
+                            <a href="/booking.html" class="btn btn-primary">Book Your First Appointment</a>
                         </div>
                     `;
                     return;
                 }
 
-                container.innerHTML = data.bookings.map(booking => {
-                    const date = new Date(booking.bookingDate * 1000);
-                    const dateStr = date.toLocaleDateString('ar-EG', {
-                        weekday: 'long',
-                        year: 'numeric',
-                        month: 'long',
-                        day: 'numeric',
-                        hour: '2-digit',
-                        minute: '2-digit'
-                    });
-
-                    return `
-                        <div class="booking-item">
-                            <div class="booking-info">
-                                <h4>${booking.serviceName || booking.serviceType}</h4>
-                                <p>${dateStr}</p>
-                            </div>
-                            <span class="booking-status status-${booking.status}">
-                                ${statusLabels[booking.status] || booking.status}
+                appointmentsList.innerHTML = bookings.data.map(booking => `
+                    <div class="booking-card">
+                        <div class="booking-header">
+                            <div class="booking-title">${booking.serviceType || 'Appointment'}</div>
+                            <span class="booking-badge ${booking.status === 'confirmed' ? 'badge-confirmed' : 'badge-pending'}">
+                                ${booking.status?.toUpperCase() || 'PENDING'}
                             </span>
                         </div>
-                    `;
-                }).join('');
-
+                        <div class="booking-details">
+                            <div class="booking-detail">
+                                <strong>📅 Date</strong>
+                                ${new Date(booking.bookingDate).toLocaleDateString()}
+                            </div>
+                            <div class="booking-detail">
+                                <strong>⏰ Time</strong>
+                                ${new Date(booking.bookingDate).toLocaleTimeString()}
+                            </div>
+                            <div class="booking-detail">
+                                <strong>📍 Type</strong>
+                                ${booking.serviceType || 'Medical'}
+                            </div>
+                            <div class="booking-detail">
+                                <strong>💳 Price</strong>
+                                ${booking.price ? booking.price + ' ج.م' : 'Contact for pricing'}
+                            </div>
+                        </div>
+                        <div class="action-buttons">
+                            <button class="btn btn-secondary btn-sm" onclick="location.href='/booking.html'">Reschedule</button>
+                            <button class="btn btn-ghost btn-sm" onclick="viewDetails('${booking._id}')">Details</button>
+                        </div>
+                    </div>
+                `).join('');
             } catch (error) {
-                document.getElementById('bookingsList').innerHTML = `
-                    <div class="empty-state text-error">حدث خطأ في تحميل الحجوزات</div>
+                APIErrorHandler.handle(error);
+                document.getElementById('appointmentsList').innerHTML = `
+                    <div class="alert alert-error">
+                        Failed to load appointments. Please try again later.
+                    </div>
                 `;
             }
         }
 
-        loadDashboard();
+        // Logout
+        document.getElementById('logoutBtn').addEventListener('click', async () => {
+            try {
+                await API.logout();
+                window.location.href = '/login.html';
+            } catch (error) {
+                APIErrorHandler.handle(error);
+            }
+        });
+
+        // Load data on page load
+        loadAppointments();
+
+        // Update statistics
+        async function updateStats() {
+            try {
+                const bookings = await API.getBookings(100, 0);
+                if (bookings.data) {
+                    const upcoming = bookings.data.filter(b => new Date(b.bookingDate) > new Date()).length;
+                    const completed = bookings.data.filter(b => b.status === 'completed').length;
+                    const total = bookings.data.reduce((sum, b) => sum + (b.price || 0), 0);
+
+                    document.getElementById('upcomingCount').textContent = upcoming;
+                    document.getElementById('completedCount').textContent = completed;
+                    document.getElementById('totalSpent').textContent = total + ' ج.م';
+                }
+            } catch (error) {
+                console.error('Failed to load statistics', error);
+            }
+        }
+
+        updateStats();
+
+        function viewDetails(bookingId) {
+            UIFeedback.info('Booking details: ' + bookingId);
+        }
     </script>
+</body>
+
+</html>
+<a href="/profile.html" class="btn btn-secondary flex-center"
+    style="flex-direction: column; padding: 2rem; height: auto;">
+    <span style="font-size: 2rem; margin-bottom: 0.5rem;">👤</span>
+    <span>الملف الشخصي</span>
+</a>
+</div>
+</div>
+
+<!-- Recent Bookings -->
+<div class="card" style="grid-column: span 1;">
+    <!-- Note: removed span 2 to fit better in auto-fit grid unless screen is wide enough, but default grid works well -->
+    <div class="flex-between" style="margin-bottom: 1.5rem;">
+        <h3 style="margin-bottom: 0;">حجوزاتي</h3>
+        <a href="/booking.html" class="btn btn-primary btn-sm">حجز جديد+</a>
+    </div>
+
+    <div id="bookingsList">
+        <div class="text-center" style="color: var(--slate-500); padding: 2rem;">جاري التحميل...</div>
+    </div>
+</div>
+</div>
+</div>
+
+<script src="/js/api.js"></script>
+<script src="/js/auth.js"></script>
+<script>
+    // Require authentication
+    if (!AuthStore.isAuthenticated()) {
+        window.location.href = '/login.html?redirect=/dashboard.html';
+    }
+
+    const statusLabels = {
+        'pending': 'قيد الانتظار',
+        'confirmed': 'مؤكد',
+        'completed': 'مكتمل',
+        'cancelled': 'ملغي'
+    };
+
+    const documentLogoutBtn = document.getElementById('logoutBtn');
+    if (documentLogoutBtn) {
+        documentLogoutBtn.addEventListener('click', () => {
+            AuthStore.logout();
+        });
+    }
+
+    async function loadDashboard() {
+        // Set user name
+        const user = AuthStore.user;
+        if (user?.fullName) {
+            document.getElementById('userName').textContent = user.fullName;
+        }
+
+        // Load bookings
+        try {
+            const data = await API.getBookings(10);
+            const container = document.getElementById('bookingsList');
+
+            if (!data.bookings || data.bookings.length === 0) {
+                container.innerHTML = `
+                        <div class="text-center" style="padding: 2rem; border: 1px dashed var(--slate-300); border-radius: var(--radius-md);">
+                            <p>لا توجد حجوزات حتى الآن</p>
+                            <a href="/booking.html" class="btn btn-primary btn-sm mt-md">احجز الآن</a>
+                        </div>
+                    `;
+                return;
+            }
+
+            container.innerHTML = data.bookings.map(booking => {
+                const date = new Date(booking.bookingDate * 1000);
+                const dateStr = date.toLocaleDateString('ar-EG', {
+                    weekday: 'long',
+                    year: 'numeric',
+                    month: 'long',
+                    day: 'numeric',
+                    hour: '2-digit',
+                    minute: '2-digit'
+                });
+
+                return `
+                        <div style="display: flex; justify-content: space-between; align-items: center; padding: 1rem; border: 1px solid var(--slate-200); border-radius: var(--radius-md); margin-bottom: 0.75rem;">
+                            <div>
+                                <h4 style="margin: 0 0 0.25rem 0;">${booking.serviceName || booking.serviceType}</h4>
+                                <p style="margin: 0; font-size: 0.875rem;">${dateStr}</p>
+                            </div>
+                            <span class="badge badge-${booking.status}">
+                                ${statusLabels[booking.status] || booking.status}
+                            </span>
+                        </div>
+                    `;
+            }).join('');
+
+        } catch (error) {
+            console.error(error);
+            const container = document.getElementById('bookingsList');
+            if (container) {
+                container.innerHTML = `
+                        <div class="alert alert-error">حدث خطأ في تحميل الحجوزات</div>
+                    `;
+            }
+        }
+    }
+
+    loadDashboard();
+</script>
 </body>
 
 </html>

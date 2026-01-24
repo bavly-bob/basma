@@ -9,211 +9,388 @@
     <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;500;600;700&display=swap" rel="stylesheet">
     <link rel="stylesheet" href="/css/styles.css">
     <style>
-        .admin-page {
+        :root {
+            --sidebar-width: 260px;
+            --topbar-height: 70px;
+        }
+
+        body {
+            background-color: #f8fafc;
+            margin: 0;
+            overflow-x: hidden;
+            display: block;
+            /* Override flex if needed */
+        }
+
+        .admin-layout {
+            display: flex;
             min-height: 100vh;
-            background: var(--gray-50);
-            padding-top: 80px;
         }
 
-        .admin-header {
+        /* Sidebar */
+        .sidebar {
+            width: var(--sidebar-width);
+            background: #1e293b;
+            color: white;
+            display: flex;
+            flex-direction: column;
+            position: fixed;
+            top: 0;
+            right: 0;
+            height: 100vh;
+            z-index: 100;
+            transition: all 0.3s ease;
+        }
+
+        .sidebar-header {
+            padding: 2rem;
+            font-size: 1.25rem;
+            font-weight: 700;
+            display: flex;
+            align-items: center;
+            gap: 0.75rem;
+            border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+        }
+
+        .sidebar-nav {
+            padding: 1.5rem 0;
+            flex-grow: 1;
+        }
+
+        .sidebar-link {
+            padding: 1rem 2rem;
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+            color: #cbd5e1;
+            transition: all 0.2s;
+            border-right: 4px solid transparent;
+            text-decoration: none;
+        }
+
+        .sidebar-link:hover,
+        .sidebar-link.active {
+            background: rgba(255, 255, 255, 0.05);
+            color: white;
+            border-right-color: var(--primary-500);
+        }
+
+        .sidebar-footer {
+            padding: 1.5rem;
+            border-top: 1px solid rgba(255, 255, 255, 0.1);
+        }
+
+        /* Main Content */
+        .main-content {
+            flex-grow: 1;
+            margin-right: var(--sidebar-width);
+            padding: 2rem;
+            max-width: calc(100% - var(--sidebar-width));
+            width: 100%;
+        }
+
+        /* Top Bar */
+        .top-bar {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 2rem;
             background: white;
-            padding: var(--space-xl) 0;
-            border-bottom: 1px solid var(--gray-200);
-            margin-bottom: var(--space-xl);
+            padding: 1rem 2rem;
+            border-radius: 1rem;
+            box-shadow: var(--shadow-sm);
         }
 
-        .admin-title {
-            font-size: 1.5rem;
-            color: var(--gray-900);
+        .breadcrumb {
+            display: flex;
+            gap: 0.5rem;
+            color: var(--slate-500);
+            font-size: 0.9rem;
         }
 
+        .breadcrumb span:last-child {
+            color: var(--primary-600);
+            font-weight: 600;
+        }
+
+        /* Stats Section */
         .stats-grid {
             display: grid;
-            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
-            gap: var(--space-lg);
-            margin-bottom: var(--space-2xl);
+            grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+            gap: 1.5rem;
+            margin-bottom: 2.5rem;
         }
 
         .stat-card {
             background: white;
-            border-radius: var(--radius-xl);
-            padding: var(--space-xl);
-            box-shadow: var(--shadow-sm);
-            text-align: center;
+            padding: 1.5rem;
+            border-radius: 1.25rem;
+            box-shadow: var(--shadow-md);
+            display: flex;
+            align-items: center;
+            gap: 1.25rem;
+            transition: transform 0.2s;
+        }
+
+        .stat-card:hover {
+            transform: translateY(-5px);
+        }
+
+        .stat-icon {
+            width: 50px;
+            height: 50px;
+            background: var(--primary-50);
+            color: var(--primary-600);
+            border-radius: 1rem;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.5rem;
+        }
+
+        .stat-info {
+            display: flex;
+            flex-direction: column;
         }
 
         .stat-value {
-            font-size: 2.5rem;
+            font-size: 1.75rem;
             font-weight: 700;
-            color: var(--primary-600);
+            color: var(--slate-900);
+            line-height: 1;
         }
 
         .stat-label {
-            color: var(--gray-500);
+            font-size: 0.9rem;
+            color: var(--slate-500);
+            margin-top: 0.25rem;
+        }
+
+        /* Table Section */
+        .table-container {
+            background: white;
+            padding: 1.5rem;
+            border-radius: 1.25rem;
+            box-shadow: 0 4px 6px -1px rgb(0 0 0 / 0.1);
+        }
+
+        .table-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 1.5rem;
+            flex-wrap: wrap;
+            gap: 1rem;
         }
 
         .bookings-table {
             width: 100%;
-            background: white;
-            border-radius: var(--radius-xl);
-            overflow: hidden;
-            box-shadow: var(--shadow-sm);
-        }
-
-        .bookings-table th,
-        .bookings-table td {
-            padding: var(--space-md) var(--space-lg);
-            text-align: right;
-            border-bottom: 1px solid var(--gray-200);
+            border-collapse: separate;
+            border-spacing: 0;
         }
 
         .bookings-table th {
-            background: var(--gray-50);
+            text-align: right;
+            padding: 1rem;
+            color: var(--slate-500);
             font-weight: 600;
-            color: var(--gray-700);
+            font-size: 0.85rem;
+            text-transform: uppercase;
+            border-bottom: 1px solid var(--slate-100);
         }
 
-        .bookings-table tr:hover {
-            background: var(--gray-50);
+        .bookings-table td {
+            padding: 1.25rem 1rem;
+            vertical-align: middle;
+            border-bottom: 1px solid var(--slate-50);
+        }
+
+        .bookings-table tr:hover td {
+            background-color: #f8fafc;
         }
 
         .status-badge {
-            padding: 0.25rem 0.75rem;
-            border-radius: var(--radius-full);
-            font-size: 0.75rem;
+            display: inline-flex;
+            align-items: center;
+            gap: 0.375rem;
+            padding: 0.375rem 0.75rem;
+            border-radius: 0.75rem;
+            font-size: 0.85rem;
             font-weight: 600;
         }
 
+        .status-badge::before {
+            content: '';
+            width: 6px;
+            height: 6px;
+            border-radius: 50%;
+            background: currentColor;
+        }
+
         .status-pending {
-            background: #fef3c7;
+            background: #fffbeb;
             color: #92400e;
         }
 
         .status-confirmed {
-            background: #d1fae5;
-            color: #065f46;
+            background: #f0fdf4;
+            color: #166534;
         }
 
         .status-completed {
-            background: #e0e7ff;
-            color: #3730a3;
+            background: #eff6ff;
+            color: #1e40af;
         }
 
         .status-cancelled {
-            background: #fee2e2;
+            background: #fef2f2;
             color: #991b1b;
         }
 
-        .filter-bar {
-            display: flex;
-            gap: var(--space-md);
-            margin-bottom: var(--space-lg);
-            flex-wrap: wrap;
-        }
-
-        .filter-select {
-            padding: 0.5rem 1rem;
-            border: 1px solid var(--gray-300);
-            border-radius: var(--radius-md);
-            font-family: var(--font-arabic);
-        }
-
-        .action-btn {
-            padding: 0.25rem 0.5rem;
-            font-size: 0.75rem;
-            border: none;
-            border-radius: var(--radius-sm);
+        .btn-action {
+            width: 32px;
+            height: 32px;
+            border-radius: 0.5rem;
+            border: 1px solid var(--slate-200);
+            background: white;
             cursor: pointer;
+            transition: all 0.2s;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 0.8rem;
         }
 
-        .action-btn.confirm {
-            background: var(--success);
-            color: white;
+        .btn-action:hover {
+            border-color: var(--primary-400);
+            color: var(--primary-600);
+            background: var(--primary-50);
         }
 
-        .action-btn.complete {
-            background: var(--info);
-            color: white;
-        }
+        @media (max-width: 768px) {
+            .sidebar {
+                transform: translateX(100%);
+            }
 
-        .action-btn.cancel {
-            background: var(--error);
-            color: white;
+            .sidebar.active {
+                transform: translateX(0);
+            }
+
+            .main-content {
+                margin-right: 0;
+                max-width: 100%;
+            }
         }
     </style>
 </head>
 
 <body>
-    <nav class="navbar scrolled">
-        <div class="nav-container">
-            <a href="/" class="nav-logo"><span class="logo-arabic">سنتر بسمة - الإدارة</span></a>
-            <div class="nav-menu">
-                <a href="/admin/" class="nav-link active">الحجوزات</a>
-                <a href="/" class="nav-link">الموقع</a>
+    <div class="admin-layout">
+        <!-- Sidebar -->
+        <aside class="sidebar" id="sidebar">
+            <div class="sidebar-header">
+                <span style="font-size: 1.5rem;">🏥</span>
+                <span>لوحة الإدارة</span>
             </div>
-            <div class="nav-user"><button class="btn btn-ghost" id="logoutBtn">خروج</button></div>
-        </div>
-    </nav>
-
-    <div class="admin-page">
-        <div class="admin-header">
-            <div class="container">
-                <h1 class="admin-title">لوحة إدارة الحجوزات</h1>
+            <nav class="sidebar-nav">
+                <a href="/admin/index.html" class="sidebar-link active">
+                    <span>📅</span> الحجوزات
+                </a>
+                <a href="/index.html" class="sidebar-link">
+                    <span>🌐</span> عرض الموقع
+                </a>
+            </nav>
+            <div class="sidebar-footer">
+                <button class="btn btn-ghost btn-block" id="logoutBtn" style="color: #f87171;">
+                    <span>🚪</span> خروج
+                </button>
             </div>
-        </div>
+        </aside>
 
-        <div class="container">
+        <!-- Main Content -->
+        <main class="main-content">
+            <div class="top-bar">
+                <div class="breadcrumb">
+                    <span>الرعاية</span> / <span>الإدارة</span> / <span>الحجوزات</span>
+                </div>
+                <div class="user-profile flex items-center gap-sm">
+                    <div style="text-align: left;">
+                        <div id="userName" style="font-weight: 600; font-size: 0.95rem;">-</div>
+                        <div id="userRole" style="font-size: 0.8rem; color: var(--slate-500);">مدير النظام</div>
+                    </div>
+                </div>
+            </div>
+
             <!-- Stats -->
             <div class="stats-grid">
                 <div class="stat-card">
-                    <div class="stat-value" id="statPending">-</div>
-                    <div class="stat-label">قيد الانتظار</div>
+                    <div class="stat-icon" style="background: #fffbeb; color: #d97706;">⏳</div>
+                    <div class="stat-info">
+                        <div class="stat-value" id="statPending">-</div>
+                        <div class="stat-label">قيد الانتظار</div>
+                    </div>
                 </div>
                 <div class="stat-card">
-                    <div class="stat-value" id="statConfirmed">-</div>
-                    <div class="stat-label">مؤكد</div>
+                    <div class="stat-icon" style="background: #f0fdf4; color: #16a34a;">✅</div>
+                    <div class="stat-info">
+                        <div class="stat-value" id="statConfirmed">-</div>
+                        <div class="stat-label">مؤكد</div>
+                    </div>
                 </div>
                 <div class="stat-card">
-                    <div class="stat-value" id="statToday">-</div>
-                    <div class="stat-label">حجوزات اليوم</div>
+                    <div class="stat-icon" style="background: #eff6ff; color: #2563eb;">📍</div>
+                    <div class="stat-info">
+                        <div class="stat-value" id="statToday">-</div>
+                        <div class="stat-label">حجوزات اليوم</div>
+                    </div>
                 </div>
                 <div class="stat-card">
-                    <div class="stat-value" id="statTotal">-</div>
-                    <div class="stat-label">إجمالي الحجوزات</div>
+                    <div class="stat-icon" style="background: var(--slate-100); color: var(--slate-700);">📊</div>
+                    <div class="stat-info">
+                        <div class="stat-value" id="statTotal">-</div>
+                        <div class="stat-label">الإجمالي</div>
+                    </div>
                 </div>
             </div>
 
-            <!-- Filters -->
-            <div class="filter-bar">
-                <select id="statusFilter" class="filter-select">
-                    <option value="">جميع الحالات</option>
-                    <option value="pending">قيد الانتظار</option>
-                    <option value="confirmed">مؤكد</option>
-                    <option value="completed">مكتمل</option>
-                    <option value="cancelled">ملغي</option>
-                </select>
-                <button class="btn btn-primary" id="newBookingBtn">حجز جديد</button>
-            </div>
+            <!-- Table Section -->
+            <div class="table-container">
+                <div class="table-header">
+                    <h2 style="font-size: 1.25rem; font-weight: 700; color: var(--slate-900);">قائمة الحجوزات</h2>
+                    <div class="flex gap-md">
+                        <select id="statusFilter" class="form-input" style="width: 180px; padding: 0.5rem 1rem;">
+                            <option value="">جميع الحالات</option>
+                            <option value="pending">قيد الانتظار</option>
+                            <option value="confirmed">مؤكد</option>
+                            <option value="completed">مكتمل</option>
+                            <option value="cancelled">ملغي</option>
+                        </select>
+                        <button class="btn btn-primary btn-sm" id="newBookingBtn">+ حجز جديد</button>
+                    </div>
+                </div>
 
-            <!-- Bookings Table -->
-            <table class="bookings-table">
-                <thead>
-                    <tr>
-                        <th>الخدمة</th>
-                        <th>العميل</th>
-                        <th>التاريخ</th>
-                        <th>النوع</th>
-                        <th>الحالة</th>
-                        <th>الإجراءات</th>
-                    </tr>
-                </thead>
-                <tbody id="bookingsBody">
-                    <tr>
-                        <td colspan="6" class="text-center">جاري التحميل...</td>
-                    </tr>
-                </tbody>
-            </table>
-        </div>
+                <table class="bookings-table">
+                    <thead>
+                        <tr>
+                            <th>الخدمة</th>
+                            <th>العميل</th>
+                            <th>التاريخ</th>
+                            <th>النوع</th>
+                            <th>الحالة</th>
+                            <th>الإجراءات</th>
+                        </tr>
+                    </thead>
+                    <tbody id="bookingsBody">
+                        <tr>
+                            <td colspan="6" class="text-center" style="padding: 3rem;">
+                                <div class="spinner" style="margin: 0 auto;"></div>
+                                <div style="margin-top: 1rem; color: var(--slate-500);">جاري تحميل البيانات...</div>
+                            </td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+        </main>
     </div>
 
     <script src="/js/api.js"></script>
@@ -228,6 +405,10 @@
         if (user && user.role !== 'admin' && user.role !== 'receptionist') {
             alert('غير مصرح لك بدخول هذه الصفحة');
             window.location.href = '/dashboard.html';
+        }
+
+        if (user) {
+            document.getElementById('userName').textContent = user.fullName || user.email;
         }
 
         const statusLabels = {
@@ -248,11 +429,11 @@
                 const tbody = document.getElementById('bookingsBody');
 
                 if (!data.bookings || data.bookings.length === 0) {
-                    tbody.innerHTML = '<tr><td colspan="6" class="text-center">لا توجد حجوزات</td></tr>';
+                    tbody.innerHTML = '<tr><td colspan="6" class="text-center" style="padding: 3rem; color: var(--slate-400);">لا توجد حجوزات حالياً</td></tr>';
                     return;
                 }
 
-                // Calculate stats
+                // Update Stats
                 let pending = 0, confirmed = 0, today = 0;
                 const todayDate = new Date().toDateString();
 
@@ -275,29 +456,32 @@
 
                     let actions = '';
                     if (b.status === 'pending') {
-                        actions = `<button class="action-btn confirm" onclick="updateStatus('${b.id}', 'confirmed')">تأكيد</button>`;
+                        actions = `<button class="btn-action confirm" onclick="updateStatus('${b.id}', 'confirmed')" title="تأكيد">✓</button>`;
                     } else if (b.status === 'confirmed') {
-                        actions = `<button class="action-btn complete" onclick="updateStatus('${b.id}', 'completed')">اكتمل</button>`;
+                        actions = `<button class="btn-action confirm" onclick="updateStatus('${b.id}', 'completed')" title="اكتمال" style="color: var(--primary-600);">✅</button>`;
                     }
                     if (b.status !== 'cancelled' && b.status !== 'completed') {
-                        actions += ` <button class="action-btn cancel" onclick="updateStatus('${b.id}', 'cancelled')">إلغاء</button>`;
+                        actions += ` <button class="btn-action cancel" onclick="updateStatus('${b.id}', 'cancelled')" title="إلغاء">✕</button>`;
                     }
 
                     return `
                         <tr>
-                            <td>${b.serviceName || b.serviceType}</td>
-                            <td>${b.userId}</td>
+                            <td style="font-weight: 500; color: var(--slate-900);">${b.serviceName || b.serviceType}</td>
+                            <td>
+                                <div style="font-weight: 500;">${b.userName || 'مستخدم'}</div>
+                                <div style="font-size: 0.75rem; color: var(--slate-500);">${b.userId}</div>
+                            </td>
                             <td>${dateStr}</td>
-                            <td>${typeLabels[b.bookingType] || b.bookingType}</td>
+                            <td><span style="font-size: 0.85rem;">${typeLabels[b.bookingType] || b.bookingType}</span></td>
                             <td><span class="status-badge status-${b.status}">${statusLabels[b.status]}</span></td>
-                            <td>${actions}</td>
+                            <td><div class="flex gap-sm">${actions}</div></td>
                         </tr>
                     `;
                 }).join('');
 
             } catch (error) {
                 document.getElementById('bookingsBody').innerHTML =
-                    '<tr><td colspan="6" class="text-center text-error">حدث خطأ في تحميل البيانات</td></tr>';
+                    '<tr><td colspan="6" class="text-center" style="padding: 3rem; color: var(--error-text);">حدث خطأ في تحميل البيانات</td></tr>';
             }
         }
 
@@ -314,6 +498,11 @@
 
         document.getElementById('statusFilter').addEventListener('change', function () {
             loadBookings(this.value);
+        });
+
+        document.getElementById('logoutBtn').addEventListener('click', function () {
+            AuthStore.clear();
+            window.location.href = '/login.html';
         });
 
         document.getElementById('newBookingBtn').addEventListener('click', function () {

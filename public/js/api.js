@@ -149,6 +149,32 @@ const API = {
         });
     },
     
+    async sendEmailVerification() {
+        return apiRequest('/auth/send-email-verification', {
+            method: 'POST'
+        });
+    },
+    
+    async verifyEmail(token) {
+        return apiRequest('/auth/verify-email', {
+            method: 'POST',
+            body: JSON.stringify({ token })
+        });
+    },
+    
+    async sendPhoneVerification() {
+        return apiRequest('/auth/send-phone-verification', {
+            method: 'POST'
+        });
+    },
+    
+    async verifyPhone(code) {
+        return apiRequest('/auth/verify-phone', {
+            method: 'POST',
+            body: JSON.stringify({ code })
+        });
+    },
+    
     async changePassword(currentPassword, newPassword) {
         return apiRequest('/users/password', {
             method: 'PUT',

@@ -36,6 +36,14 @@ struct User {
     int failedLoginAttempts;
     bool isLocked;
     std::chrono::system_clock::time_point lockedUntil;
+    bool emailVerified;
+    bool phoneVerified;
+    std::string emailVerificationToken;
+    std::string phoneVerificationCode;
+    std::chrono::system_clock::time_point phoneVerificationExpiry;
+    std::string medicalHistory;
+    std::string allergies;
+    std::string emergencyContact;
     
     /**
      * Convert to BSON document for MongoDB storage
@@ -51,7 +59,10 @@ struct User {
         auto lockedMs = std::chrono::duration_cast<std::chrono::milliseconds>(
             lockedUntil.time_since_epoch()).count();
         
-        return make_document(
+        auto phoneVerificationMs = std::chrono::duration_cast<std::chrono::milliseconds>(
+            phoneVerificationExpiry.time_since_epoch()).count();
+        
+        auto doc = make_document(
             kvp("email", email),
             kvp("passwordHash", passwordHash),
             kvp("fullName", fullName),
@@ -61,8 +72,18 @@ struct User {
             kvp("lastLogin", bsoncxx::types::b_date{std::chrono::milliseconds{lastLoginMs}}),
             kvp("failedLoginAttempts", failedLoginAttempts),
             kvp("isLocked", isLocked),
-            kvp("lockedUntil", bsoncxx::types::b_date{std::chrono::milliseconds{lockedMs}})
+            kvp("lockedUntil", bsoncxx::types::b_date{std::chrono::milliseconds{lockedMs}}),
+            kvp("emailVerified", emailVerified),
+            kvp("phoneVerified", phoneVerified),
+            kvp("emailVerificationToken", emailVerificationToken),
+            kvp("phoneVerificationCode", phoneVerificationCode),
+            kvp("phoneVerificationExpiry", bsoncxx::types::b_date{std::chrono::milliseconds{phoneVerificationMs}}),
+            kvp("medicalHistory", medicalHistory),
+            kvp("allergies", allergies),
+            kvp("emergencyContact", emergencyContact)
         );
+        
+        return doc;
     }
     
     /**
@@ -118,6 +139,39 @@ struct User {
                 std::chrono::milliseconds(doc["lockedUntil"].get_date().value));
         }
         
+        if (doc["emailVerified"]) {
+            user.emailVerified = doc["emailVerified"].get_bool().value;
+        }
+        
+        if (doc["phoneVerified"]) {
+            user.phoneVerified = doc["phoneVerified"].get_bool().value;
+        }
+        
+        if (doc["emailVerificationToken"]) {
+            user.emailVerificationToken = std::string(doc["emailVerificationToken"].get_string().value);
+        }
+        
+        if (doc["phoneVerificationCode"]) {
+            user.phoneVerificationCode = std::string(doc["phoneVerificationCode"].get_string().value);
+        }
+        
+        if (doc["phoneVerificationExpiry"]) {
+            user.phoneVerificationExpiry = std::chrono::system_clock::time_point(
+                std::chrono::milliseconds(doc["phoneVerificationExpiry"].get_date().value));
+        }
+        
+        if (doc["medicalHistory"]) {
+            user.medicalHistory = std::string(doc["medicalHistory"].get_string().value);
+        }
+        
+        if (doc["allergies"]) {
+            user.allergies = std::string(doc["allergies"].get_string().value);
+        }
+        
+        if (doc["emergencyContact"]) {
+            user.emergencyContact = std::string(doc["emergencyContact"].get_string().value);
+        }
+        
         return user;
     }
     
@@ -130,7 +184,12 @@ struct User {
         json += "\"email\":\"" + security::InputValidator::escapeJSON(email) + "\",";
         json += "\"fullName\":\"" + security::InputValidator::escapeJSON(fullName) + "\",";
         json += "\"phone\":\"" + security::InputValidator::escapeJSON(phone) + "\",";
-        json += "\"role\":\"" + role + "\"";
+        json += "\"role\":\"" + role + "\",";
+        json += "\"emailVerified\":" + (emailVerified ? "true" : "false") + ",";
+        json += "\"phoneVerified\":" + (phoneVerified ? "true" : "false") + ",";
+        json += "\"medicalHistory\":\"" + security::InputValidator::escapeJSON(medicalHistory) + "\",";
+        json += "\"allergies\":\"" + security::InputValidator::escapeJSON(allergies) + "\",";
+        json += "\"emergencyContact\":\"" + security::InputValidator::escapeJSON(emergencyContact) + "\"";
         json += "}";
         return json;
     }

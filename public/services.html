@@ -1,0 +1,734 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Our Services | Basma Center</title>
+    <link rel="stylesheet" href="css/styles.css" />
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link
+        href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;500;600;700&family=Inter:wght@400;500;600;700&display=swap"
+        rel="stylesheet">
+    <style>
+        .services-hero {
+            background: linear-gradient(135deg, var(--primary-600) 0%, var(--primary-700) 50%, var(--primary-800) 100%);
+            color: white;
+            padding: 5rem 0;
+            margin-bottom: 3rem;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .services-hero::before {
+            content: '';
+            position: absolute;
+            top: -50%;
+            right: -10%;
+            width: 500px;
+            height: 500px;
+            background: radial-gradient(circle, rgba(255, 255, 255, 0.15), transparent);
+            border-radius: 50%;
+            animation: float 20s ease-in-out infinite;
+        }
+
+        .services-hero h1 {
+            font-size: 3rem;
+            margin-bottom: 1rem;
+            font-weight: 800;
+            text-shadow: 0 4px 20px rgba(0, 0, 0, 0.2);
+            animation: fadeInUp 0.8s ease-out;
+        }
+
+        .services-hero p {
+            font-size: 1.2rem;
+            color: var(--primary-100);
+            max-width: 700px;
+            line-height: 1.8;
+            animation: fadeInUp 1s ease-out 0.2s both;
+        }
+
+        .services-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 2rem;
+            margin: 3rem 0;
+        }
+
+        .service-card {
+            background: linear-gradient(135deg, #ffffff 0%, #fafbff 100%);
+            border-radius: var(--radius-xl);
+            overflow: hidden;
+            box-shadow: var(--shadow-md);
+            transition: all 0.3s ease;
+            display: flex;
+            flex-direction: column;
+            cursor: pointer;
+            border: 2px solid var(--border-color);
+            position: relative;
+        }
+
+        .service-card::after {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            height: 4px;
+            background: linear-gradient(90deg, var(--primary-600), var(--primary-400));
+            transform: scaleX(0);
+            transform-origin: left;
+            transition: transform 0.3s ease;
+        }
+
+        .service-card:hover {
+            transform: translateY(-12px) scale(1.02);
+            box-shadow: var(--shadow-2xl);
+            border-color: var(--primary-300);
+        }
+
+        .service-card:hover::after {
+            transform: scaleX(1);
+        }
+
+        .service-card-header {
+            background: linear-gradient(135deg, var(--primary-600) 0%, var(--primary-500) 50%, var(--primary-400) 100%);
+            padding: 3rem 2rem;
+            color: white;
+            text-align: center;
+            font-size: 4rem;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .service-card-header::before {
+            content: '';
+            position: absolute;
+            top: -50%;
+            left: -50%;
+            width: 200%;
+            height: 200%;
+            background: radial-gradient(circle, rgba(255, 255, 255, 0.2), transparent);
+            animation: rotate 20s linear infinite;
+        }
+
+        @keyframes rotate {
+            from {
+                transform: rotate(0deg);
+            }
+
+            to {
+                transform: rotate(360deg);
+            }
+        }
+
+        .service-card-body {
+            padding: 2rem;
+            flex-grow: 1;
+            display: flex;
+            flex-direction: column;
+        }
+
+        .service-card h3 {
+            font-size: 1.35rem;
+            margin-bottom: 1rem;
+            color: var(--slate-900);
+        }
+
+        .service-card p {
+            color: var(--slate-700);
+            margin-bottom: 1.5rem;
+            flex-grow: 1;
+        }
+
+        .service-features {
+            list-style: none;
+            padding: 0;
+            margin: 1.5rem 0;
+        }
+
+        .service-features li {
+            display: flex;
+            align-items: center;
+            gap: 0.75rem;
+            margin-bottom: 0.75rem;
+            font-size: 0.95rem;
+            color: var(--slate-600);
+        }
+
+        .service-features li::before {
+            content: '✓';
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            width: 20px;
+            height: 20px;
+            background: var(--primary-100);
+            color: var(--primary-600);
+            border-radius: 50%;
+            font-weight: bold;
+            font-size: 0.85rem;
+            flex-shrink: 0;
+        }
+
+        .service-btn {
+            margin-top: auto;
+        }
+
+        .service-card.featured {
+            border: 3px solid var(--primary-600);
+            position: relative;
+            box-shadow: var(--shadow-primary);
+        }
+
+        .service-card.featured::before {
+            content: '★ POPULAR';
+            position: absolute;
+            top: -15px;
+            left: 50%;
+            transform: translateX(-50%);
+            background: linear-gradient(135deg, var(--primary-600), var(--primary-400));
+            color: white;
+            padding: 0.5rem 1.5rem;
+            border-radius: 9999px;
+            font-size: 0.85rem;
+            font-weight: 700;
+            white-space: nowrap;
+            box-shadow: 0 4px 15px rgba(37, 99, 235, 0.4);
+            z-index: 10;
+            animation: pulse 2s ease-in-out infinite;
+        }
+
+        .service-categories {
+            display: flex;
+            gap: 1rem;
+            margin-bottom: 2rem;
+            flex-wrap: wrap;
+            justify-content: center;
+        }
+
+        .category-btn {
+            padding: 0.75rem 1.5rem;
+            border: 2px solid var(--slate-200);
+            background: white;
+            color: var(--slate-700);
+            border-radius: 9999px;
+            cursor: pointer;
+            transition: all 0.2s ease;
+            font-weight: 500;
+        }
+
+        .category-btn:hover,
+        .category-btn.active {
+            border-color: var(--primary-600);
+            background: var(--primary-600);
+            color: white;
+        }
+
+        .process-section {
+            background: linear-gradient(135deg, var(--primary-50) 0%, #f8fafc 50%, var(--slate-50) 100%);
+            padding: 4rem 3rem;
+            border-radius: var(--radius-2xl);
+            margin: 3rem 0;
+            border: 2px solid var(--primary-200);
+            box-shadow: var(--shadow-lg);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .process-section::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            height: 4px;
+            background: linear-gradient(90deg, var(--primary-600), var(--primary-400), var(--primary-600));
+            background-size: 200% 100%;
+            animation: shimmer 3s infinite;
+        }
+
+        .process-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 2rem;
+            margin-top: 2rem;
+        }
+
+        .process-step {
+            text-align: center;
+            position: relative;
+        }
+
+        .process-number {
+            width: 80px;
+            height: 80px;
+            background: linear-gradient(135deg, var(--primary-600), var(--primary-400));
+            color: white;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 2.2rem;
+            font-weight: 800;
+            margin: 0 auto 1.5rem;
+            box-shadow: 0 8px 20px rgba(37, 99, 235, 0.3);
+            transition: all 0.3s ease;
+            position: relative;
+        }
+
+        .process-number::after {
+            content: '';
+            position: absolute;
+            inset: -4px;
+            border-radius: 50%;
+            background: linear-gradient(135deg, var(--primary-400), var(--primary-600));
+            opacity: 0;
+            transition: opacity 0.3s ease;
+            z-index: -1;
+        }
+
+        .process-step:hover .process-number {
+            transform: scale(1.15) rotate(5deg);
+            box-shadow: 0 12px 30px rgba(37, 99, 235, 0.4);
+        }
+
+        .process-step:hover .process-number::after {
+            opacity: 0.3;
+        }
+
+        .process-step h4 {
+            margin-bottom: 0.75rem;
+            color: var(--slate-900);
+        }
+
+        .process-step p {
+            color: var(--slate-600);
+            font-size: 0.95rem;
+            margin: 0;
+        }
+
+        .process-step::after {
+            content: '→';
+            position: absolute;
+            right: -2rem;
+            top: 30px;
+            font-size: 1.5rem;
+            color: var(--primary-400);
+        }
+
+        .process-step:last-child::after {
+            display: none;
+        }
+
+        .pricing-section {
+            margin: 3rem 0;
+        }
+
+        .pricing-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 2rem;
+            margin-top: 2rem;
+        }
+
+        .pricing-card {
+            background: linear-gradient(135deg, #ffffff 0%, #fafbff 100%);
+            border: 2px solid var(--slate-200);
+            border-radius: var(--radius-xl);
+            padding: 2.5rem;
+            text-align: center;
+            transition: all 0.3s ease;
+            box-shadow: var(--shadow-md);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .pricing-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            height: 4px;
+            background: linear-gradient(90deg, var(--primary-600), var(--primary-400));
+            transform: scaleX(0);
+            transform-origin: left;
+            transition: transform 0.3s ease;
+        }
+
+        .pricing-card:hover {
+            border-color: var(--primary-600);
+            box-shadow: var(--shadow-xl);
+            transform: translateY(-8px) scale(1.03);
+            background: linear-gradient(135deg, #ffffff 0%, var(--primary-50) 100%);
+        }
+
+        .pricing-card:hover::before {
+            transform: scaleX(1);
+        }
+
+        .pricing-card h3 {
+            font-size: 1.25rem;
+            margin-bottom: 1rem;
+            color: var(--slate-900);
+        }
+
+        .price {
+            font-size: 3rem;
+            font-weight: 800;
+            background: linear-gradient(135deg, var(--primary-600), var(--primary-400));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            margin-bottom: 0.5rem;
+        }
+
+        .price-period {
+            font-size: 0.95rem;
+            color: var(--slate-600);
+            margin-bottom: 1.5rem;
+        }
+
+        .pricing-features {
+            list-style: none;
+            padding: 1.5rem 0;
+            margin: 1.5rem 0;
+            border-top: 1px solid var(--border-color);
+            border-bottom: 1px solid var(--border-color);
+            text-align: left;
+        }
+
+        .pricing-features li {
+            display: flex;
+            align-items: center;
+            gap: 0.75rem;
+            margin-bottom: 0.75rem;
+            font-size: 0.9rem;
+            color: var(--slate-600);
+        }
+
+        .pricing-features li::before {
+            content: '✓';
+            color: var(--primary-600);
+            font-weight: bold;
+            flex-shrink: 0;
+        }
+
+        @media (max-width: 768px) {
+            .services-hero h1 {
+                font-size: 1.75rem;
+            }
+
+            .services-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .process-step::after {
+                display: none;
+            }
+
+            .category-btn {
+                font-size: 0.9rem;
+                padding: 0.6rem 1.2rem;
+            }
+        }
+    </style>
+</head>
+
+<body>
+    <!-- Navbar -->
+    <nav class="navbar">
+        <div class="container flex-between">
+            <a href="/" class="navbar-brand">
+                <span style="font-size: 1.5rem;">🏥</span>
+                Basma Center
+            </a>
+            <div class="navbar-nav">
+                <a href="/index.html" class="nav-link">Home</a>
+                <a href="/about.html" class="nav-link">About</a>
+                <a href="/services.html" class="nav-link active">Services</a>
+                <a href="/contact.html" class="nav-link">Contact</a>
+                <a href="/booking.html" class="btn btn-primary btn-sm">Book Now</a>
+            </div>
+            <!-- Auth Link (Hidden by default, shown by JS) -->
+            <div id="authLinks" class="flex gap-sm">
+                <a href="/dashboard.html" class="btn btn-ghost btn-sm hidden" id="navDashboard">Dashboard</a>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <section class="services-hero">
+        <div class="container" style="position: relative; z-index: 1;">
+            <h1>Our Services</h1>
+            <p>
+                Comprehensive medical and rehabilitation services designed to help you recover, heal, and live your
+                best life. We offer state-of-the-art treatments delivered by expert professionals.
+            </p>
+        </div>
+    </section>
+
+    <!-- Main Content -->
+    <main class="container" style="max-width: 1100px;">
+        <!-- Service Categories -->
+        <div class="service-categories">
+            <button class="category-btn active">All Services</button>
+            <button class="category-btn">Medical</button>
+            <button class="category-btn">Rehabilitation</button>
+            <button class="category-btn">Specialty</button>
+        </div>
+
+        <!-- Services Grid -->
+        <div class="services-grid">
+            <div class="service-card featured">
+                <div class="service-card-header">👨‍⚕️</div>
+                <div class="service-card-body">
+                    <h3>Medical Consultations</h3>
+                    <p>
+                        Expert diagnosis and personalized treatment plans from our board-certified specialists.
+                        Comprehensive health assessment and follow-up care.
+                    </p>
+                    <ul class="service-features">
+                        <li>Initial consultation</li>
+                        <li>Medical examination</li>
+                        <li>Lab work & diagnostics</li>
+                        <li>Treatment planning</li>
+                        <li>Follow-up visits</li>
+                    </ul>
+                    <a href="/booking.html" class="btn btn-primary btn-block service-btn">Book Consultation</a>
+                </div>
+            </div>
+
+            <div class="service-card">
+                <div class="service-card-header">🏃</div>
+                <div class="service-card-body">
+                    <h3>Physical Therapy</h3>
+                    <p>
+                        Restore mobility and strength through scientifically-designed rehabilitation programs.
+                        Tailored to your specific condition and goals.
+                    </p>
+                    <ul class="service-features">
+                        <li>Movement assessment</li>
+                        <li>Therapeutic exercises</li>
+                        <li>Pain management</li>
+                        <li>Progress tracking</li>
+                        <li>Home exercise plan</li>
+                    </ul>
+                    <a href="/booking.html" class="btn btn-primary btn-block service-btn">Schedule Session</a>
+                </div>
+            </div>
+
+            <div class="service-card featured">
+                <div class="service-card-header">🧠</div>
+                <div class="service-card-body">
+                    <h3>Neurological Rehab</h3>
+                    <p>
+                        Specialized rehabilitation for neurological conditions including stroke recovery,
+                        spinal injury, and neurological disorders.
+                    </p>
+                    <ul class="service-features">
+                        <li>Neuro assessment</li>
+                        <li>Motor recovery training</li>
+                        <li>Balance & coordination</li>
+                        <li>Cognitive therapy</li>
+                        <li>Family education</li>
+                    </ul>
+                    <a href="/booking.html" class="btn btn-primary btn-block service-btn">Book Session</a>
+                </div>
+            </div>
+
+            <div class="service-card">
+                <div class="service-card-header">💪</div>
+                <div class="service-card-body">
+                    <h3>Sports Medicine</h3>
+                    <p>
+                        Treatment and prevention of sports-related injuries. Get back to your activities faster
+                        with expert care and advanced techniques.
+                    </p>
+                    <ul class="service-features">
+                        <li>Injury evaluation</li>
+                        <li>Rehabilitation program</li>
+                        <li>Performance training</li>
+                        <li>Injury prevention</li>
+                        <li>Return-to-sport planning</li>
+                    </ul>
+                    <a href="/booking.html" class="btn btn-primary btn-block service-btn">Book Session</a>
+                </div>
+            </div>
+
+            <div class="service-card">
+                <div class="service-card-header">🦴</div>
+                <div class="service-card-body">
+                    <h3>Orthopedic Care</h3>
+                    <p>
+                        Complete orthopedic services from diagnosis to recovery. Expert treatment for bones,
+                        joints, and connective tissues.
+                    </p>
+                    <ul class="service-features">
+                        <li>Orthopedic evaluation</li>
+                        <li>Imaging & diagnostics</li>
+                        <li>Conservative treatment</li>
+                        <li>Post-surgical rehab</li>
+                        <li>Pain relief options</li>
+                    </ul>
+                    <a href="/booking.html" class="btn btn-primary btn-block service-btn">Book Appointment</a>
+                </div>
+            </div>
+
+            <div class="service-card">
+                <div class="service-card-header">💆</div>
+                <div class="service-card-body">
+                    <h3>Wellness & Prevention</h3>
+                    <p>
+                        Proactive health management and wellness programs. Stay healthy and prevent future
+                        health issues with our preventive care approach.
+                    </p>
+                    <ul class="service-features">
+                        <li>Health screening</li>
+                        <li>Wellness assessment</li>
+                        <li>Lifestyle coaching</li>
+                        <li>Nutrition guidance</li>
+                        <li>Fitness programs</li>
+                    </ul>
+                    <a href="/booking.html" class="btn btn-primary btn-block service-btn">Start Program</a>
+                </div>
+            </div>
+        </div>
+
+        <!-- How We Work -->
+        <section class="process-section">
+            <h2 class="gradient-text" style="text-align: center; margin-bottom: 1rem; font-size: 2.5rem;">How We Work
+            </h2>
+            <p style="text-align: center; color: var(--slate-700); margin-bottom: 2rem; font-size: 1.1rem;">
+                Simple, streamlined process to get you the care you need
+            </p>
+            <div class="process-grid">
+                <div class="process-step">
+                    <div class="process-number">1</div>
+                    <h4>Book</h4>
+                    <p>Schedule your appointment online in seconds</p>
+                </div>
+                <div class="process-step">
+                    <div class="process-number">2</div>
+                    <h4>Consult</h4>
+                    <p>Meet with our expert specialists</p>
+                </div>
+                <div class="process-step">
+                    <div class="process-number">3</div>
+                    <h4>Treat</h4>
+                    <p>Receive personalized treatment</p>
+                </div>
+                <div class="process-step">
+                    <div class="process-number">4</div>
+                    <h4>Recover</h4>
+                    <p>Track progress and continue care</p>
+                </div>
+            </div>
+        </section>
+
+        <!-- Pricing -->
+        <section class="pricing-section">
+            <h2 class="gradient-text" style="text-align: center; margin-bottom: 1rem; font-size: 2.5rem;">Service
+                Pricing</h2>
+            <p style="text-align: center; color: var(--slate-700); margin-bottom: 2rem; font-size: 1.1rem;">
+                Transparent pricing with no hidden charges
+            </p>
+            <div class="pricing-grid">
+                <div class="pricing-card">
+                    <h3>Medical Consultation</h3>
+                    <div class="price">500 ج.م</div>
+                    <p class="price-period">per session</p>
+                    <ul class="pricing-features">
+                        <li>Initial consultation</li>
+                        <li>Medical examination</li>
+                        <li>Diagnosis & plan</li>
+                        <li>30 minutes</li>
+                    </ul>
+                    <a href="/booking.html" class="btn btn-primary btn-block">Book Now</a>
+                </div>
+
+                <div class="pricing-card">
+                    <h3>Therapy Sessions</h3>
+                    <div class="price">300 ج.م</div>
+                    <p class="price-period">per session</p>
+                    <ul class="pricing-features">
+                        <li>45-minute session</li>
+                        <li>Expert therapist</li>
+                        <li>Progress tracking</li>
+                        <li>Home program</li>
+                    </ul>
+                    <a href="/booking.html" class="btn btn-primary btn-block">Book Now</a>
+                </div>
+
+                <div class="pricing-card">
+                    <h3>Package Deals</h3>
+                    <div class="price">2,500 ج.م</div>
+                    <p class="price-period">10 sessions</p>
+                    <ul class="pricing-features">
+                        <li>10 therapy sessions</li>
+                        <li>20% discount</li>
+                        <li>Dedicated therapist</li>
+                        <li>Priority booking</li>
+                    </ul>
+                    <a href="/booking.html" class="btn btn-primary btn-block">Get Package</a>
+                </div>
+            </div>
+        </section>
+
+        <!-- CTA Section -->
+        <section
+            style="text-align: center; padding: 4rem 0; border-top: 2px solid var(--border-color); margin-top: 4rem; background: linear-gradient(135deg, var(--primary-50) 0%, #ffffff 100%); border-radius: var(--radius-xl);">
+            <h2 class="gradient-text" style="margin-bottom: 1.5rem; font-size: 2.5rem;">Ready to Start Your Recovery
+                Journey?</h2>
+            <p
+                style="font-size: 1.15rem; color: var(--slate-700); margin-bottom: 2.5rem; max-width: 600px; margin-left: auto; margin-right: auto;">
+                Book your first appointment today and experience the difference quality care makes.
+            </p>
+            <a href="/booking.html" class="btn btn-primary" style="font-size: 1.1rem; padding: 1rem 2.5rem;">Book
+                Now</a>
+        </section>
+    </main>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="container grid" style="grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));">
+            <div>
+                <h3 class="mb-md">Basma Center</h3>
+                <p style="color: var(--slate-400); max-width: 300px;">
+                    Your trusted partner in health and rehabilitation, providing professional medical services in Sohag.
+                </p>
+            </div>
+
+            <div>
+                <h3 class="mb-md">Quick Links</h3>
+                <ul class="footer-links">
+                    <li><a href="/index.html">Home</a></li>
+                    <li><a href="/about.html">About Us</a></li>
+                    <li><a href="/services.html">Our Services</a></li>
+                    <li><a href="/booking.html">Book Appointment</a></li>
+                    <li><a href="/contact.html">Contact Us</a></li>
+                </ul>
+            </div>
+
+            <div>
+                <h3 class="mb-md">Contact Info</h3>
+                <ul class="footer-links">
+                    <li class="flex gap-sm"><span style="color: var(--primary-400);">📍</span> Sohag, Egypt</li>
+                    <li class="flex gap-sm"><span style="color: var(--primary-400);">📧</span> info@basmacenter.com</li>
+                    <li class="flex gap-sm"><span style="color: var(--primary-400);">📞</span> +20 100 123 4567</li>
+                </ul>
+            </div>
+        </div>
+
+        <div class="footer-bottom container">
+            <p>© 2026 Basma Center. Dedicated to your recovery and well-being.</p>
+        </div>
+    </footer>
+
+    <!-- UI Feedback System -->
+    <script src="/js/ui-feedback.js"></script>
+</body>
+
+</html>

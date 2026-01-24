@@ -112,6 +112,14 @@ public:
                 user.lastLogin = std::chrono::system_clock::time_point{};
                 user.failedLoginAttempts = 0;
                 user.isLocked = false;
+                user.emailVerified = false;
+                user.phoneVerified = false;
+                user.emailVerificationToken = "";
+                user.phoneVerificationCode = "";
+                user.phoneVerificationExpiry = std::chrono::system_clock::time_point{};
+                user.medicalHistory = "";
+                user.allergies = "";
+                user.emergencyContact = "";
                 
                 auto userId = models::UserRepository::create(user);
                 
@@ -308,6 +316,232 @@ public:
             
             res.code = 200;
             res.body = R"({"token": ")" + *newToken + R"("})";
+            
+            return res;
+        });
+        
+        // Send email verification
+        CROW_ROUTE(app, "/api/auth/send-email-verification").methods("POST"_method)
+        ([](const crow::request& req) {
+            crow::response res;
+            middleware::SecurityHeaders::applyAll(res, true);
+            
+            auto claims = middleware::AuthMiddleware::validateRequest(req);
+            if (!claims) {
+                res.code = 401;
+                res.body = middleware::AuthMiddleware::unauthorizedResponse();
+                return res;
+            }
+            
+            try {
+                auto user = models::UserRepository::findById(claims->userId);
+                if (!user) {
+                    res.code = 404;
+                    res.body = R"({"error": "User not found"})";
+                    return res;
+                }
+                
+                if (user->emailVerified) {
+                    res.code = 400;
+                    res.body = R"({"error": "Email already verified"})";
+                    return res;
+                }
+                
+                // Generate verification token (in production, send email with this token)
+                std::string token = security::Crypto::generateSecureToken(32);
+                
+                using bsoncxx::builder::basic::kvp;
+                using bsoncxx::builder::basic::make_document;
+                models::UserRepository::updateFields(claims->userId, make_document(
+                    kvp("emailVerificationToken", token)
+                ));
+                
+                // TODO: Send email with verification link
+                // In production, implement email sending service
+                
+                res.code = 200;
+                res.body = R"({"message": "Verification email sent", "token": ")" + token + R"("})";
+                
+            } catch (const std::exception& e) {
+                res.code = 500;
+                res.body = R"({"error": "Internal server error"})";
+            }
+            
+            return res;
+        });
+        
+        // Verify email
+        CROW_ROUTE(app, "/api/auth/verify-email").methods("POST"_method)
+        ([](const crow::request& req) {
+            crow::response res;
+            middleware::SecurityHeaders::applyAll(res, true);
+            
+            auto claims = middleware::AuthMiddleware::validateRequest(req);
+            if (!claims) {
+                res.code = 401;
+                res.body = middleware::AuthMiddleware::unauthorizedResponse();
+                return res;
+            }
+            
+            try {
+                auto body = crow::json::load(req.body);
+                if (!body) {
+                    res.code = 400;
+                    res.body = R"({"error": "Invalid JSON"})";
+                    return res;
+                }
+                
+                std::string token = body["token"].s();
+                
+                auto user = models::UserRepository::findById(claims->userId);
+                if (!user) {
+                    res.code = 404;
+                    res.body = R"({"error": "User not found"})";
+                    return res;
+                }
+                
+                if (user->emailVerificationToken != token) {
+                    res.code = 400;
+                    res.body = R"({"error": "Invalid verification token"})";
+                    return res;
+                }
+                
+                using bsoncxx::builder::basic::kvp;
+                using bsoncxx::builder::basic::make_document;
+                models::UserRepository::updateFields(claims->userId, make_document(
+                    kvp("emailVerified", true),
+                    kvp("emailVerificationToken", "")
+                ));
+                
+                res.code = 200;
+                res.body = R"({"message": "Email verified successfully"})";
+                
+            } catch (const std::exception& e) {
+                res.code = 500;
+                res.body = R"({"error": "Internal server error"})";
+            }
+            
+            return res;
+        });
+        
+        // Send phone verification code
+        CROW_ROUTE(app, "/api/auth/send-phone-verification").methods("POST"_method)
+        ([](const crow::request& req) {
+            crow::response res;
+            middleware::SecurityHeaders::applyAll(res, true);
+            
+            auto claims = middleware::AuthMiddleware::validateRequest(req);
+            if (!claims) {
+                res.code = 401;
+                res.body = middleware::AuthMiddleware::unauthorizedResponse();
+                return res;
+            }
+            
+            try {
+                auto user = models::UserRepository::findById(claims->userId);
+                if (!user) {
+                    res.code = 404;
+                    res.body = R"({"error": "User not found"})";
+                    return res;
+                }
+                
+                if (user->phone.empty()) {
+                    res.code = 400;
+                    res.body = R"({"error": "Phone number not set"})";
+                    return res;
+                }
+                
+                if (user->phoneVerified) {
+                    res.code = 400;
+                    res.body = R"({"error": "Phone already verified"})";
+                    return res;
+                }
+                
+                // Generate 6-digit verification code
+                std::string code = std::to_string(100000 + (rand() % 900000));
+                auto expiry = std::chrono::system_clock::now() + std::chrono::minutes(10);
+                auto expiryMs = std::chrono::duration_cast<std::chrono::milliseconds>(
+                    expiry.time_since_epoch()).count();
+                
+                using bsoncxx::builder::basic::kvp;
+                using bsoncxx::builder::basic::make_document;
+                models::UserRepository::updateFields(claims->userId, make_document(
+                    kvp("phoneVerificationCode", code),
+                    kvp("phoneVerificationExpiry", bsoncxx::types::b_date{std::chrono::milliseconds{expiryMs}})
+                ));
+                
+                // TODO: Send SMS with verification code
+                // In production, implement SMS sending service
+                
+                res.code = 200;
+                res.body = R"({"message": "Verification code sent", "code": ")" + code + R"("})";
+                
+            } catch (const std::exception& e) {
+                res.code = 500;
+                res.body = R"({"error": "Internal server error"})";
+            }
+            
+            return res;
+        });
+        
+        // Verify phone
+        CROW_ROUTE(app, "/api/auth/verify-phone").methods("POST"_method)
+        ([](const crow::request& req) {
+            crow::response res;
+            middleware::SecurityHeaders::applyAll(res, true);
+            
+            auto claims = middleware::AuthMiddleware::validateRequest(req);
+            if (!claims) {
+                res.code = 401;
+                res.body = middleware::AuthMiddleware::unauthorizedResponse();
+                return res;
+            }
+            
+            try {
+                auto body = crow::json::load(req.body);
+                if (!body) {
+                    res.code = 400;
+                    res.body = R"({"error": "Invalid JSON"})";
+                    return res;
+                }
+                
+                std::string code = body["code"].s();
+                
+                auto user = models::UserRepository::findById(claims->userId);
+                if (!user) {
+                    res.code = 404;
+                    res.body = R"({"error": "User not found"})";
+                    return res;
+                }
+                
+                auto now = std::chrono::system_clock::now();
+                if (now > user->phoneVerificationExpiry) {
+                    res.code = 400;
+                    res.body = R"({"error": "Verification code expired"})";
+                    return res;
+                }
+                
+                if (user->phoneVerificationCode != code) {
+                    res.code = 400;
+                    res.body = R"({"error": "Invalid verification code"})";
+                    return res;
+                }
+                
+                using bsoncxx::builder::basic::kvp;
+                using bsoncxx::builder::basic::make_document;
+                models::UserRepository::updateFields(claims->userId, make_document(
+                    kvp("phoneVerified", true),
+                    kvp("phoneVerificationCode", ""),
+                    kvp("phoneVerificationExpiry", bsoncxx::types::b_date{std::chrono::milliseconds{0}})
+                ));
+                
+                res.code = 200;
+                res.body = R"({"message": "Phone verified successfully"})";
+                
+            } catch (const std::exception& e) {
+                res.code = 500;
+                res.body = R"({"error": "Internal server error"})";
+            }
             
             return res;
         });

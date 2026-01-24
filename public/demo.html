@@ -1,0 +1,326 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>سنتر د بسمة جميل سوهاج - UI Demo</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@300;400;500;600;700&family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="/css/styles.css">
+    <style>
+        .demo-section {
+            margin: 4rem 0;
+        }
+        .demo-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 2rem;
+        }
+    </style>
+</head>
+<body>
+    <!-- Navigation -->
+    <nav class="navbar" id="navbar">
+        <div class="nav-container">
+            <a href="/" class="nav-logo">
+                <span class="logo-arabic">سنتر بسمة</span>
+                <span class="logo-english">Basma Center</span>
+            </a>
+            
+            <div class="nav-menu" id="navMenu">
+                <a href="/" class="nav-link active">الرئيسية</a>
+                <a href="#services" class="nav-link">خدماتنا</a>
+                <a href="#about" class="nav-link">عن المركز</a>
+                <a href="#contact" class="nav-link">تواصل معنا</a>
+            </div>
+            
+            <div class="nav-auth" id="navAuth">
+                <a href="/login.html" class="btn btn-outline">تسجيل الدخول</a>
+                <a href="/register.html" class="btn btn-primary">إنشاء حساب</a>
+            </div>
+            
+            <button class="nav-toggle" id="navToggle" aria-label="Toggle menu">
+                <span></span>
+                <span></span>
+                <span></span>
+            </button>
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <header class="hero" id="hero">
+        <div class="hero-bg"></div>
+        <div class="hero-content">
+            <div class="hero-text">
+                <h1 class="hero-title">
+                    <span class="hero-title-line">سنتر د. بسمة جميل</span>
+                    <span class="hero-title-sub">للعلاج الطبيعي والتغذية العلاجية</span>
+                </h1>
+                <p class="hero-description">
+                    نقدم لك أفضل خدمات العلاج الطبيعي وإدارة الوزن والتغذية العلاجية 
+                    في سوهاج. احجز موعدك الآن واحصل على استشارة متخصصة مع د. بسمة جميل.
+                </p>
+                <div class="hero-actions">
+                    <a href="/booking.html" class="btn btn-primary btn-lg">
+                        <span>احجز موعدك الآن</span>
+                        <i class="fas fa-arrow-left"></i>
+                    </a>
+                    <a href="#services" class="btn btn-outline btn-lg">تعرف على خدماتنا</a>
+                </div>
+            </div>
+            <div class="hero-visual">
+                <div class="hero-card">
+                    <div class="hero-card-icon">🏥</div>
+                    <h3>+1000</h3>
+                    <p>عميل سعيد</p>
+                </div>
+                <div class="hero-card">
+                    <div class="hero-card-icon">⭐</div>
+                    <h3>4.9</h3>
+                    <p>تقييم العملاء</p>
+                </div>
+                <div class="hero-card">
+                    <div class="hero-card-icon">🎯</div>
+                    <h3>+10</h3>
+                    <p>سنوات خبرة</p>
+                </div>
+            </div>
+        </div>
+        <div class="hero-scroll">
+            <a href="#services" class="scroll-indicator">
+                <span>اكتشف المزيد</span>
+                <div class="scroll-arrow"></div>
+            </a>
+        </div>
+    </header>
+
+    <!-- Services Section -->
+    <section class="services" id="services">
+        <div class="container">
+            <div class="section-header">
+                <span class="section-tag">خدماتنا المتميزة</span>
+                <h2 class="section-title">نقدم لك أفضل الخدمات الصحية</h2>
+                <p class="section-subtitle">
+                    فريق متخصص من الخبراء يقدم لك رعاية صحية شاملة ومتكاملة
+                </p>
+            </div>
+            
+            <div class="services-grid">
+                <div class="service-card" data-service="physical_therapy">
+                    <div class="service-icon">
+                        <i class="fas fa-dumbbell"></i>
+                    </div>
+                    <h3 class="service-title">العلاج الطبيعي</h3>
+                    <p class="service-desc">جلسات علاج طبيعي متخصصة لتحسين الحركة وتخفيف الألم</p>
+                    <div class="service-price">
+                        <span class="price">300</span>
+                        <span class="currency">جنيه</span>
+                    </div>
+                    <a href="/booking.html?service=physical_therapy" class="btn btn-service">احجز الآن</a>
+                </div>
+                
+                <div class="service-card featured" data-service="weight_management">
+                    <div class="service-badge">الأكثر طلباً</div>
+                    <div class="service-icon">
+                        <i class="fas fa-weight-scale"></i>
+                    </div>
+                    <h3 class="service-title">إدارة الوزن</h3>
+                    <p class="service-desc">برنامج متكامل للتخسيس وإدارة الوزن بطريقة صحية</p>
+                    <div class="service-price">
+                        <span class="price">400</span>
+                        <span class="currency">جنيه</span>
+                    </div>
+                    <a href="/booking.html?service=weight_management" class="btn btn-service">احجز الآن</a>
+                </div>
+                
+                <div class="service-card" data-service="nutrition_consultation">
+                    <div class="service-icon">
+                        <i class="fas fa-apple"></i>
+                    </div>
+                    <h3 class="service-title">استشارة التغذية</h3>
+                    <p class="service-desc">استشارة شخصية مع د. بسمة لوضع نظام غذائي مناسب</p>
+                    <div class="service-price">
+                        <span class="price">250</span>
+                        <span class="currency">جنيه</span>
+                    </div>
+                    <a href="/booking.html?service=nutrition_consultation" class="btn btn-service">احجز الآن</a>
+                </div>
+                
+                <div class="service-card" data-service="rehabilitation">
+                    <div class="service-icon">
+                        <i class="fas fa-heart-pulse"></i>
+                    </div>
+                    <h3 class="service-title">إعادة التأهيل</h3>
+                    <p class="service-desc">برامج إعادة تأهيل متخصصة لاستعادة اللياقة</p>
+                    <div class="service-price">
+                        <span class="price">350</span>
+                        <span class="currency">جنيه</span>
+                    </div>
+                    <a href="/booking.html?service=rehabilitation" class="btn btn-service">احجز الآن</a>
+                </div>
+                
+                <div class="service-card" data-service="diet_plan">
+                    <div class="service-icon">
+                        <i class="fas fa-list-check"></i>
+                    </div>
+                    <h3 class="service-title">نظام غذائي</h3>
+                    <p class="service-desc">خطة غذائية مخصصة حسب احتياجاتك وأهدافك</p>
+                    <div class="service-price">
+                        <span class="price">500</span>
+                        <span class="currency">جنيه</span>
+                    </div>
+                    <a href="/booking.html?service=diet_plan" class="btn btn-service">احجز الآن</a>
+                </div>
+                
+                <div class="service-card" data-service="follow_up">
+                    <div class="service-icon">
+                        <i class="fas fa-chart-line"></i>
+                    </div>
+                    <h3 class="service-title">متابعة</h3>
+                    <p class="service-desc">جلسة متابعة دورية لتقييم التقدم</p>
+                    <div class="service-price">
+                        <span class="price">150</span>
+                        <span class="currency">جنيه</span>
+                    </div>
+                    <a href="/booking.html?service=follow_up" class="btn btn-service">احجز الآن</a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- About Section -->
+    <section class="about" id="about">
+        <div class="container">
+            <div class="about-grid">
+                <div class="about-content">
+                    <span class="section-tag">عن المركز</span>
+                    <h2 class="section-title">د. بسمة جميل</h2>
+                    <p class="about-text">
+                        متخصصة في العلاج الطبيعي والتغذية العلاجية، بخبرة تزيد عن 10 سنوات 
+                        في مساعدة المرضى على تحقيق أهدافهم الصحية. نقدم في مركزنا رعاية 
+                        شخصية متكاملة تجمع بين أحدث التقنيات العلاجية والمتابعة المستمرة.
+                    </p>
+                    <ul class="about-features">
+                        <li>
+                            <span class="feature-icon">✓</span>
+                            <span>خبرة أكثر من 10 سنوات</span>
+                        </li>
+                        <li>
+                            <span class="feature-icon">✓</span>
+                            <span>أحدث الأجهزة والتقنيات</span>
+                        </li>
+                        <li>
+                            <span class="feature-icon">✓</span>
+                            <span>متابعة مستمرة ودعم متواصل</span>
+                        </li>
+                        <li>
+                            <span class="feature-icon">✓</span>
+                            <span>نتائج مضمونة ومثبتة</span>
+                        </li>
+                    </ul>
+                    <a href="/booking.html" class="btn btn-primary">احجز استشارتك المجانية</a>
+                </div>
+                <div class="about-visual">
+                    <div class="about-image">
+                        <div class="about-pattern"></div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Contact Section -->
+    <section class="contact" id="contact">
+        <div class="container">
+            <div class="section-header">
+                <span class="section-tag">تواصل معنا</span>
+                <h2 class="section-title">نحن هنا لمساعدتك</h2>
+            </div>
+            
+            <div class="contact-grid">
+                <div class="contact-info">
+                    <div class="contact-card">
+                        <div class="contact-icon">📍</div>
+                        <h3>العنوان</h3>
+                        <p>شارع الكاشف - خلف مستشفى الهلال<br>سوهاج، مصر</p>
+                    </div>
+                    
+                    <div class="contact-card">
+                        <div class="contact-icon">📞</div>
+                        <h3>الهاتف</h3>
+                        <p dir="ltr">+20 100 633 6148</p>
+                    </div>
+                    
+                    <div class="contact-card">
+                        <div class="contact-icon">🕐</div>
+                        <h3>ساعات العمل</h3>
+                        <p>السبت - الخميس<br>9 صباحاً - 9 مساءً</p>
+                    </div>
+                    
+                    <div class="contact-card">
+                        <div class="contact-icon">💬</div>
+                        <h3>واتساب</h3>
+                        <a href="https://wa.me/201006336148" class="btn btn-whatsapp" target="_blank">
+                            تواصل عبر واتساب
+                        </a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-brand">
+                    <span class="logo-arabic">سنتر بسمة</span>
+                    <p>مركز متخصص في العلاج الطبيعي والتغذية العلاجية</p>
+                </div>
+                <div class="footer-links">
+                    <a href="https://www.facebook.com/BasmaCenterSohag" target="_blank">
+                        <i class="fab fa-facebook"></i> Facebook
+                    </a>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <p>© 2024 سنتر د. بسمة جميل - سوهاج. جميع الحقوق محفوظة.</p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Scripts -->
+    <script src="/js/api.js"></script>
+    <script src="/js/auth.js"></script>
+    <script>
+        // Mobile nav toggle
+        document.getElementById('navToggle').addEventListener('click', function() {
+            document.getElementById('navMenu').classList.toggle('active');
+        });
+        
+        // Scroll effects
+        window.addEventListener('scroll', function() {
+            const navbar = document.getElementById('navbar');
+            if (window.scrollY > 50) {
+                navbar.classList.add('scrolled');
+            } else {
+                navbar.classList.remove('scrolled');
+            }
+        });
+        
+        // Close mobile menu when link is clicked
+        document.querySelectorAll('.nav-menu a').forEach(link => {
+            link.addEventListener('click', function() {
+                document.getElementById('navMenu').classList.remove('active');
+            });
+        });
+        
+        // Check auth status
+        if (typeof checkAuth === 'function') {
+            checkAuth();
+        }
+    </script>
+</body>
+</html>

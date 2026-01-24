@@ -95,12 +95,13 @@ struct Booking {
 
     static std::string getServiceDisplayName(const std::string& serviceType) {
         static const std::unordered_map<std::string, std::string> names = {
-            {"physical_therapy", "العلاج الطبيعي - Physical Therapy"},
-            {"weight_management", "إدارة الوزن - Weight Management"},
-            {"nutrition_consultation", "استشارة التغذية - Nutrition Consultation"},
-            {"rehabilitation", "إعادة التأهيل - Rehabilitation"},
-            {"diet_plan", "نظام غذائي - Diet Plan"},
-            {"follow_up", "متابعة - Follow-up"}
+            {"physical_therapy", "Physical Therapy"},
+            {"weight_management", "Weight Management"},
+            {"nutrition_consultation", "Nutrition Consultation"},
+            {"rehabilitation", "Rehabilitation"},
+            {"diet_plan", "Diet Plan"},
+            {"follow_up", "Follow-up"},
+            {"test_service", "Test Service"}
         };
 
         auto it = names.find(serviceType);

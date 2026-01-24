@@ -1,0 +1,774 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Contact Us | Basma Center</title>
+    <link rel="stylesheet" href="css/styles.css" />
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link
+        href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;500;600;700&family=Inter:wght@400;500;600;700&display=swap"
+        rel="stylesheet">
+    <style>
+        .contact-hero {
+            background: linear-gradient(135deg, var(--primary-600) 0%, var(--primary-700) 50%, var(--primary-800) 100%);
+            color: white;
+            padding: 5rem 0;
+            margin-bottom: 3rem;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .contact-hero::before {
+            content: '';
+            position: absolute;
+            top: -50%;
+            right: -10%;
+            width: 500px;
+            height: 500px;
+            background: radial-gradient(circle, rgba(255, 255, 255, 0.15), transparent);
+            border-radius: 50%;
+            animation: float 20s ease-in-out infinite;
+        }
+
+        .contact-hero h1 {
+            font-size: 3rem;
+            margin-bottom: 1rem;
+            font-weight: 800;
+            text-shadow: 0 4px 20px rgba(0, 0, 0, 0.2);
+            animation: fadeInUp 0.8s ease-out;
+        }
+
+        .contact-hero p {
+            font-size: 1.2rem;
+            color: var(--primary-100);
+            max-width: 700px;
+            line-height: 1.8;
+            animation: fadeInUp 1s ease-out 0.2s both;
+        }
+
+        .contact-container {
+            max-width: 1100px;
+            margin: 0 auto;
+            padding: 0 1.5rem;
+        }
+
+        .contact-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 3rem;
+            margin: 3rem 0;
+        }
+
+        .contact-form-section h2 {
+            font-size: 1.75rem;
+            margin-bottom: 2rem;
+            color: var(--slate-900);
+        }
+
+        .contact-info-section {
+            display: flex;
+            flex-direction: column;
+            gap: 2rem;
+        }
+
+        .contact-info-section h2 {
+            font-size: 1.75rem;
+            margin-bottom: 0.5rem;
+            color: var(--slate-900);
+        }
+
+        .info-card {
+            background: linear-gradient(135deg, #ffffff 0%, #f8fafc 100%);
+            padding: 2rem;
+            border-radius: var(--radius-xl);
+            border: 2px solid var(--border-color);
+            display: flex;
+            align-items: flex-start;
+            gap: 1.5rem;
+            transition: all 0.3s ease;
+            box-shadow: var(--shadow-md);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .info-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 4px;
+            height: 100%;
+            background: linear-gradient(180deg, var(--primary-600), var(--primary-400));
+            transform: scaleY(0);
+            transform-origin: top;
+            transition: transform 0.3s ease;
+        }
+
+        .info-card:hover {
+            transform: translateX(8px) translateY(-4px);
+            box-shadow: var(--shadow-xl);
+            border-color: var(--primary-300);
+            background: linear-gradient(135deg, #ffffff 0%, var(--primary-50) 100%);
+        }
+
+        .info-card:hover::before {
+            transform: scaleY(1);
+        }
+
+        .info-icon {
+            font-size: 2.5rem;
+            flex-shrink: 0;
+            transition: transform 0.3s ease;
+        }
+
+        .info-card:hover .info-icon {
+            transform: scale(1.2) rotate(5deg);
+        }
+
+        .info-content h3 {
+            font-size: 1.1rem;
+            margin-bottom: 0.5rem;
+            color: var(--slate-900);
+        }
+
+        .info-content p {
+            color: var(--slate-700);
+            margin: 0 0 0.25rem 0;
+            font-size: 0.95rem;
+        }
+
+        .info-content a {
+            color: var(--primary-600);
+            text-decoration: none;
+            font-weight: 500;
+        }
+
+        .info-content a:hover {
+            text-decoration: underline;
+        }
+
+        .hours-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 1rem;
+            margin-top: 1rem;
+        }
+
+        .hours-item {
+            display: flex;
+            justify-content: space-between;
+            padding: 0.75rem;
+            background: white;
+            border-radius: var(--radius-md);
+            border: 1px solid var(--border-color);
+        }
+
+        .hours-item span:first-child {
+            font-weight: 500;
+            color: var(--slate-700);
+        }
+
+        .hours-item span:last-child {
+            color: var(--primary-600);
+            font-weight: 600;
+        }
+
+        .hours-item.closed span:last-child {
+            color: #991b1b;
+        }
+
+        .contact-form {
+            background: linear-gradient(135deg, #ffffff 0%, #fafbff 100%);
+            border-radius: var(--radius-xl);
+            border: 2px solid var(--border-color);
+            padding: 2.5rem;
+            box-shadow: var(--shadow-md);
+            transition: all 0.3s ease;
+        }
+
+        .contact-form:hover {
+            box-shadow: var(--shadow-lg);
+            border-color: var(--primary-200);
+        }
+
+        .form-group-row {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 1.5rem;
+        }
+
+        .form-group-row.full {
+            grid-template-columns: 1fr;
+        }
+
+        .form-group textarea {
+            font-family: inherit;
+            resize: vertical;
+            min-height: 150px;
+        }
+
+        .form-submit {
+            display: flex;
+            gap: 1rem;
+            margin-top: 2rem;
+        }
+
+        .message-form-group {
+            margin-bottom: 1.5rem;
+        }
+
+        .submit-btn-group {
+            display: flex;
+            gap: 1rem;
+            align-items: center;
+        }
+
+        .form-checkbox {
+            display: flex;
+            align-items: center;
+            gap: 0.75rem;
+            margin-top: 1.5rem;
+        }
+
+        .form-checkbox input[type="checkbox"] {
+            width: 18px;
+            height: 18px;
+            cursor: pointer;
+        }
+
+        .form-checkbox label {
+            cursor: pointer;
+            font-size: 0.9rem;
+            color: var(--slate-700);
+            margin: 0;
+        }
+
+        .faq-section {
+            background: linear-gradient(135deg, var(--primary-50) 0%, #f8fafc 50%, var(--slate-50) 100%);
+            padding: 4rem 3rem;
+            border-radius: var(--radius-2xl);
+            margin: 4rem 0;
+            border: 2px solid var(--primary-200);
+            box-shadow: var(--shadow-lg);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .faq-section::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            height: 4px;
+            background: linear-gradient(90deg, var(--primary-600), var(--primary-400), var(--primary-600));
+            background-size: 200% 100%;
+            animation: shimmer 3s infinite;
+        }
+
+        .faq-section h2 {
+            text-align: center;
+            margin-bottom: 2rem;
+            font-size: 2.5rem;
+            background: linear-gradient(135deg, var(--primary-600), var(--primary-400));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            font-weight: 800;
+        }
+
+        .faq-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 1.5rem;
+        }
+
+        .faq-item {
+            background: linear-gradient(135deg, #ffffff 0%, #fafbff 100%);
+            padding: 2rem;
+            border-radius: var(--radius-lg);
+            border: 2px solid var(--border-color);
+            cursor: pointer;
+            transition: all 0.3s ease;
+            box-shadow: var(--shadow-sm);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .faq-item::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 4px;
+            height: 100%;
+            background: linear-gradient(180deg, var(--primary-600), var(--primary-400));
+            transform: scaleY(0);
+            transform-origin: top;
+            transition: transform 0.3s ease;
+        }
+
+        .faq-item:hover {
+            box-shadow: var(--shadow-lg);
+            transform: translateY(-4px);
+            border-color: var(--primary-300);
+            background: linear-gradient(135deg, #ffffff 0%, var(--primary-50) 100%);
+        }
+
+        .faq-item:hover::before {
+            transform: scaleY(1);
+        }
+
+        .faq-item.open {
+            border-color: var(--primary-400);
+            background: linear-gradient(135deg, var(--primary-50) 0%, #ffffff 100%);
+        }
+
+        .faq-question {
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+            font-weight: 600;
+            color: var(--slate-900);
+            user-select: none;
+        }
+
+        .faq-icon {
+            font-size: 1.25rem;
+            transition: transform 0.3s ease;
+            flex-shrink: 0;
+        }
+
+        .faq-item.open .faq-icon {
+            transform: rotate(180deg);
+        }
+
+        .faq-answer {
+            display: none;
+            margin-top: 1rem;
+            padding-top: 1rem;
+            border-top: 1px solid var(--border-color);
+            color: var(--slate-700);
+            font-size: 0.95rem;
+            line-height: 1.6;
+        }
+
+        .faq-item.open .faq-answer {
+            display: block;
+            animation: slideDown 0.3s ease;
+        }
+
+        @keyframes slideDown {
+            from {
+                opacity: 0;
+                transform: translateY(-10px);
+            }
+
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .map-section {
+            margin: 4rem 0;
+            border-radius: var(--radius-lg);
+            overflow: hidden;
+            box-shadow: var(--shadow-lg);
+            height: 400px;
+        }
+
+        .map-section iframe {
+            width: 100%;
+            height: 100%;
+            border: none;
+        }
+
+        @media (max-width: 768px) {
+            .contact-hero h1 {
+                font-size: 1.75rem;
+            }
+
+            .contact-grid {
+                grid-template-columns: 1fr;
+                gap: 2rem;
+            }
+
+            .form-group-row {
+                grid-template-columns: 1fr;
+            }
+
+            .hours-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .faq-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .map-section {
+                height: 300px;
+            }
+
+            .submit-btn-group {
+                flex-direction: column;
+                align-items: stretch;
+            }
+
+            .submit-btn-group .btn {
+                width: 100%;
+            }
+        }
+    </style>
+</head>
+
+<body>
+    <!-- Navbar -->
+    <nav class="navbar">
+        <div class="container flex-between">
+            <a href="/" class="navbar-brand">
+                <span style="font-size: 1.5rem;">🏥</span>
+                Basma Center
+            </a>
+            <div class="navbar-nav">
+                <a href="/index.html" class="nav-link">Home</a>
+                <a href="/about.html" class="nav-link">About</a>
+                <a href="/services.html" class="nav-link">Services</a>
+                <a href="/contact.html" class="nav-link active">Contact</a>
+                <a href="/booking.html" class="btn btn-primary btn-sm">Book Now</a>
+            </div>
+            <!-- Auth Link (Hidden by default, shown by JS) -->
+            <div id="authLinks" class="flex gap-sm">
+                <a href="/dashboard.html" class="btn btn-ghost btn-sm hidden" id="navDashboard">Dashboard</a>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <section class="contact-hero">
+        <div class="contact-container" style="position: relative; z-index: 1;">
+            <h1>Get in Touch</h1>
+            <p>
+                We're here to answer your questions and help you schedule your appointment.
+                Reach out to us through any of these channels.
+            </p>
+        </div>
+    </section>
+
+    <!-- Main Content -->
+    <main class="contact-container">
+        <!-- Contact Grid -->
+        <div class="contact-grid">
+            <!-- Contact Form -->
+            <div>
+                <div class="contact-form-section">
+                    <h2 class="gradient-text" style="font-size: 2rem; margin-bottom: 2rem;">Send us a Message</h2>
+                    <form class="contact-form" id="contactForm">
+                        <div class="form-group-row">
+                            <div class="form-group">
+                                <label class="form-label" for="name">Full Name</label>
+                                <input type="text" id="name" name="name" class="form-input" placeholder="Your name"
+                                    required>
+                            </div>
+                            <div class="form-group">
+                                <label class="form-label" for="email">Email</label>
+                                <input type="email" id="email" name="email" class="form-input"
+                                    placeholder="your@email.com" required>
+                            </div>
+                        </div>
+
+                        <div class="form-group-row">
+                            <div class="form-group">
+                                <label class="form-label" for="phone">Phone</label>
+                                <input type="tel" id="phone" name="phone" class="form-input"
+                                    placeholder="+20 100 XXX XXXX" dir="ltr">
+                            </div>
+                            <div class="form-group">
+                                <label class="form-label" for="subject">Subject</label>
+                                <input type="text" id="subject" name="subject" class="form-input"
+                                    placeholder="How can we help?" required>
+                            </div>
+                        </div>
+
+                        <div class="form-group form-group-row full">
+                            <label class="form-label" for="message">Message</label>
+                            <textarea id="message" name="message" class="form-input" placeholder="Tell us more..."
+                                required></textarea>
+                        </div>
+
+                        <div class="form-checkbox">
+                            <input type="checkbox" id="subscribe" name="subscribe" checked>
+                            <label for="subscribe">Send me updates and promotional offers</label>
+                        </div>
+
+                        <div class="form-submit">
+                            <div class="submit-btn-group">
+                                <button type="submit" class="btn btn-primary">
+                                    <span id="btnText">Send Message</span>
+                                    <div id="btnSpinner" class="spinner hidden"
+                                        style="width: 16px; height: 16px; margin-left: 0.5rem;"></div>
+                                </button>
+                                <button type="reset" class="btn btn-secondary">Clear</button>
+                            </div>
+                        </div>
+                    </form>
+                </div>
+            </div>
+
+            <!-- Contact Info -->
+            <div class="contact-info-section">
+                <div>
+                    <h2 class="gradient-text" style="font-size: 2rem; margin-bottom: 0.5rem;">Contact Information</h2>
+                    <p style="color: var(--slate-700); margin-bottom: 1.5rem; font-size: 1.05rem;">
+                        Multiple ways to reach us. Choose what works best for you.
+                    </p>
+                </div>
+
+                <div class="info-card">
+                    <div class="info-icon">📍</div>
+                    <div class="info-content">
+                        <h3>Visit Us</h3>
+                        <p>123 Medical Street</p>
+                        <p>Sohag, Egypt 82511</p>
+                        <a href="https://maps.google.com" target="_blank">View on Map</a>
+                    </div>
+                </div>
+
+                <div class="info-card">
+                    <div class="info-icon">📞</div>
+                    <div class="info-content">
+                        <h3>Call Us</h3>
+                        <p><a href="tel:+201001234567">+20 100 123 4567</a></p>
+                        <p><a href="tel:+201001234567">+20 100 123 4568</a></p>
+                        <p style="font-size: 0.85rem; color: var(--slate-500); margin-top: 0.5rem;">Available daily 10
+                            AM - 8 PM</p>
+                    </div>
+                </div>
+
+                <div class="info-card">
+                    <div class="info-icon">✉️</div>
+                    <div class="info-content">
+                        <h3>Email Us</h3>
+                        <p><a href="mailto:info@basmacenter.com">info@basmacenter.com</a></p>
+                        <p><a href="mailto:support@basmacenter.com">support@basmacenter.com</a></p>
+                        <p style="font-size: 0.85rem; color: var(--slate-500); margin-top: 0.5rem;">Response within 2
+                            hours</p>
+                    </div>
+                </div>
+
+                <div class="info-card">
+                    <div class="info-icon">🕐</div>
+                    <div class="info-content">
+                        <h3>Working Hours</h3>
+                        <div class="hours-grid">
+                            <div class="hours-item">
+                                <span>Saturday - Thursday</span>
+                                <span>10 AM - 8 PM</span>
+                            </div>
+                            <div class="hours-item closed">
+                                <span>Friday</span>
+                                <span>Closed</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Map Section -->
+        <section class="map-section">
+            <iframe
+                src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3416.5217697123996!2d31.69519!3d26.55556!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x14528d0e8c9c9c9d%3A0x8c9c9c9d8c9c9c9d!2sSohag%2C%20Egypt!5e0!3m2!1sen!2s!4v1234567890"
+                allowfullscreen="" loading="lazy" referrerpolicy="no-referrer-when-downgrade"></iframe>
+        </section>
+
+        <!-- FAQ Section -->
+        <section class="faq-section">
+            <h2>Frequently Asked Questions</h2>
+            <div class="faq-grid">
+                <div class="faq-item">
+                    <div class="faq-question">
+                        <span>How do I book an appointment?</span>
+                        <span class="faq-icon">▼</span>
+                    </div>
+                    <div class="faq-answer">
+                        You can book an appointment online through our website by clicking "Book Now", over the phone
+                        during our working hours,
+                        or by visiting our clinic in person. Online booking is the quickest option - it takes just 2
+                        minutes!
+                    </div>
+                </div>
+
+                <div class="faq-item">
+                    <div class="faq-question">
+                        <span>What is the cancellation policy?</span>
+                        <span class="faq-icon">▼</span>
+                    </div>
+                    <div class="faq-answer">
+                        You can cancel or reschedule your appointment up to 24 hours before the scheduled time without
+                        any charges.
+                        Cancellations made within 24 hours may incur a cancellation fee.
+                    </div>
+                </div>
+
+                <div class="faq-item">
+                    <div class="faq-question">
+                        <span>Do you accept insurance?</span>
+                        <span class="faq-icon">▼</span>
+                    </div>
+                    <div class="faq-answer">
+                        Yes, we accept most major health insurance plans. Please contact us with your insurance details,
+                        and we'll confirm coverage for your specific plan.
+                    </div>
+                </div>
+
+                <div class="faq-item">
+                    <div class="faq-question">
+                        <span>What payment methods do you accept?</span>
+                        <span class="faq-icon">▼</span>
+                    </div>
+                    <div class="faq-answer">
+                        We accept cash, credit cards (Visa, Mastercard), debit cards, and online payment through our
+                        secure platform.
+                        Payment plans are available for certain services.
+                    </div>
+                </div>
+
+                <div class="faq-item">
+                    <div class="faq-question">
+                        <span>How long is a typical appointment?</span>
+                        <span class="faq-icon">▼</span>
+                    </div>
+                    <div class="faq-answer">
+                        Initial consultations typically take 30-45 minutes. Follow-up appointments and therapy sessions
+                        are usually 30-45 minutes
+                        depending on the service. Your specific appointment time will be confirmed when booking.
+                    </div>
+                </div>
+
+                <div class="faq-item">
+                    <div class="faq-question">
+                        <span>Is my medical information secure?</span>
+                        <span class="faq-icon">▼</span>
+                    </div>
+                    <div class="faq-answer">
+                        Yes, all medical information is protected with industry-leading encryption and security
+                        standards.
+                        We comply with all healthcare privacy regulations and GDPR requirements.
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- CTA Section -->
+        <section
+            style="text-align: center; padding: 4rem 0; border-top: 2px solid var(--border-color); margin-top: 4rem; background: linear-gradient(135deg, var(--primary-50) 0%, #ffffff 100%); border-radius: var(--radius-xl);">
+            <h2 class="gradient-text" style="margin-bottom: 1.5rem; font-size: 2.5rem;">Ready to Take the Next Step?
+            </h2>
+            <p
+                style="font-size: 1.15rem; color: var(--slate-700); margin-bottom: 2.5rem; max-width: 600px; margin-left: auto; margin-right: auto;">
+                Book your appointment today and start your journey to better health.
+            </p>
+            <a href="/booking.html" class="btn btn-primary" style="font-size: 1.1rem; padding: 1rem 2.5rem;">Book
+                Appointment Now</a>
+        </section>
+    </main>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="container grid" style="grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));">
+            <div>
+                <h3 class="mb-md">Basma Center</h3>
+                <p style="color: var(--slate-400); max-width: 300px;">
+                    Your trusted partner in health and rehabilitation, providing professional medical services in Sohag.
+                </p>
+            </div>
+
+            <div>
+                <h3 class="mb-md">Quick Links</h3>
+                <ul class="footer-links">
+                    <li><a href="/index.html">Home</a></li>
+                    <li><a href="/about.html">About Us</a></li>
+                    <li><a href="/services.html">Our Services</a></li>
+                    <li><a href="/booking.html">Book Appointment</a></li>
+                    <li><a href="/contact.html">Contact Us</a></li>
+                </ul>
+            </div>
+
+            <div>
+                <h3 class="mb-md">Contact Info</h3>
+                <ul class="footer-links">
+                    <li class="flex gap-sm"><span style="color: var(--primary-400);">📍</span> Sohag, Egypt</li>
+                    <li class="flex gap-sm"><span style="color: var(--primary-400);">📧</span> info@basmacenter.com</li>
+                    <li class="flex gap-sm"><span style="color: var(--primary-400);">📞</span> +20 100 123 4567</li>
+                </ul>
+            </div>
+        </div>
+
+        <div class="footer-bottom container">
+            <p>© 2026 Basma Center. Dedicated to your recovery and well-being.</p>
+        </div>
+    </footer>
+
+    <!-- Scripts -->
+    <script src="/js/ui-feedback.js"></script>
+    <script>
+        // Contact Form Handler
+        const contactForm = document.getElementById('contactForm');
+        const submitBtn = contactForm.querySelector('button[type="submit"]');
+        const btnText = document.getElementById('btnText');
+        const btnSpinner = document.getElementById('btnSpinner');
+
+        contactForm.addEventListener('submit', async (e) => {
+            e.preventDefault();
+
+            try {
+                UIFeedback.setButtonLoading(submitBtn, true);
+
+                // Get form data
+                const formData = new FormData(contactForm);
+                const data = {
+                    name: formData.get('name'),
+                    email: formData.get('email'),
+                    phone: formData.get('phone'),
+                    subject: formData.get('subject'),
+                    message: formData.get('message'),
+                    subscribe: formData.get('subscribe') === 'on'
+                };
+
+                // Simulate API call (replace with real API endpoint)
+                await new Promise(resolve => setTimeout(resolve, 1000));
+
+                UIFeedback.success('Message sent successfully! We\'ll get back to you soon.');
+                contactForm.reset();
+
+            } catch (error) {
+                UIFeedback.error('Failed to send message. Please try again.');
+            } finally {
+                UIFeedback.setButtonLoading(submitBtn, false);
+            }
+        });
+
+        // FAQ Accordion
+        const faqItems = document.querySelectorAll('.faq-item');
+        faqItems.forEach(item => {
+            item.addEventListener('click', () => {
+                // Close other items
+                faqItems.forEach(other => {
+                    if (other !== item) {
+                        other.classList.remove('open');
+                    }
+                });
+                // Toggle current item
+                item.classList.toggle('open');
+            });
+        });
+    </script>
+    <!-- API Error Handler -->
+    <script src="/js/api-error-handler.js"></script>
+</body>
+
+</html>

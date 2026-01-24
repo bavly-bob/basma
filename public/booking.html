@@ -1,10 +1,10 @@
 <!DOCTYPE html>
-<html lang="ar" dir="rtl">
+<html lang="en" dir="ltr">
 
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>حجز موعد | سنتر بسمة سوهاج</title>
+    <title>Book Appointment | Basma Center Sohag</title>
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;500;600;700&display=swap" rel="stylesheet">
     <link rel="stylesheet" href="/css/styles.css">
@@ -149,32 +149,51 @@
         .step-content.active {
             display: block;
         }
+
+        /* Adjustments for LTR */
+        .steps-container {
+            display: flex;
+            justify-content: center;
+            gap: 2rem;
+            margin-bottom: 2rem;
+        }
     </style>
 </head>
 
 <body>
     <nav class="navbar scrolled" id="navbar">
-        <div class="nav-container">
-            <a href="/" class="nav-logo"><span class="logo-arabic">سنتر بسمة</span></a>
-            <div class="nav-menu">
-                <a href="/" class="nav-link">الرئيسية</a>
-                <a href="/dashboard.html" class="nav-link">لوحة التحكم</a>
+        <div class="container flex-between">
+            <a href="/" class="navbar-brand">
+                <span>Basma Center</span>
+            </a>
+            <div class="navbar-nav">
+                <a href="/index.html" class="nav-link">Home</a>
+                <a href="/dashboard.html" class="nav-link">Dashboard</a>
+                <button class="btn btn-ghost btn-sm" id="logoutBtn">Logout</button>
             </div>
-            <div class="nav-user"><button class="btn btn-ghost" id="logoutBtn">خروج</button></div>
         </div>
     </nav>
 
     <div class="booking-page">
         <div class="booking-container">
             <div class="booking-header">
-                <h1>حجز موعد جديد</h1>
-                <p class="text-gray">اختر الخدمة والموعد المناسب لك</p>
+                <h1>Book New Appointment</h1>
+                <p class="text-gray">Select the service and time that works best for you</p>
             </div>
 
-            <div class="booking-steps">
-                <div class="step active" data-step="1"><span class="step-number">1</span><span>الخدمة</span></div>
-                <div class="step" data-step="2"><span class="step-number">2</span><span>الموعد</span></div>
-                <div class="step" data-step="3"><span class="step-number">3</span><span>الدفع</span></div>
+            <div class="steps-container">
+                <div class="step active" data-step="1">
+                    <span class="step-number">1</span>
+                    <span class="step-label">Service</span>
+                </div>
+                <div class="step" data-step="2">
+                    <span class="step-number">2</span>
+                    <span class="step-label">Time</span>
+                </div>
+                <div class="step" data-step="3">
+                    <span class="step-number">3</span>
+                    <span class="step-label">Payment</span>
+                </div>
             </div>
 
             <div id="alertContainer"></div>
@@ -182,41 +201,41 @@
             <div class="booking-card">
                 <!-- Step 1: Select Service -->
                 <div class="step-content active" id="step1">
-                    <h2 class="mb-lg">اختر الخدمة</h2>
+                    <h2 class="mb-lg">Choose Service</h2>
                     <div class="services-grid" id="servicesList"></div>
-                    <button class="btn btn-primary" id="toStep2" disabled>التالي</button>
+                    <button class="btn btn-primary" id="toStep2" disabled>Next</button>
                 </div>
 
                 <!-- Step 2: Select Date -->
                 <div class="step-content" id="step2">
-                    <h2 class="mb-lg">اختر الموعد</h2>
+                    <h2 class="mb-lg">Choose Date & Time</h2>
                     <div class="date-picker">
                         <div class="form-group">
-                            <label class="form-label">التاريخ والوقت</label>
+                            <label class="form-label">Date and Time</label>
                             <input type="datetime-local" id="bookingDate" class="form-input" required>
                         </div>
                         <div class="form-group">
-                            <label class="form-label">ملاحظات (اختياري)</label>
+                            <label class="form-label">Notes (Optional)</label>
                             <textarea id="notes" class="form-input" rows="3"
-                                placeholder="أي ملاحظات إضافية..."></textarea>
+                                placeholder="Any additional notes..."></textarea>
                         </div>
                     </div>
                     <div class="summary-box" id="summaryBox"></div>
                     <div style="display: flex; gap: var(--space-md);">
-                        <button class="btn btn-outline" id="backToStep1">السابق</button>
-                        <button class="btn btn-primary" id="toStep3">متابعة للدفع</button>
+                        <button class="btn btn-outline" id="backToStep1">Back</button>
+                        <button class="btn btn-primary" id="toStep3">Continue to Payment</button>
                     </div>
                 </div>
 
                 <!-- Step 3: Payment -->
                 <div class="step-content" id="step3">
-                    <h2 class="mb-lg">الدفع الآمن</h2>
+                    <h2 class="mb-lg">Secure Payment</h2>
                     <div id="paymentElement"></div>
                     <div id="paymentMessage" class="alert hidden"></div>
                     <div style="display: flex; gap: var(--space-md);">
-                        <button class="btn btn-outline" id="backToStep2">السابق</button>
+                        <button class="btn btn-outline" id="backToStep2">Back</button>
                         <button class="btn btn-primary" id="submitPayment">
-                            <span id="payBtnText">تأكيد الدفع</span>
+                            <span id="payBtnText">Confirm Payment</span>
                             <div id="paySpinner" class="spinner hidden"></div>
                         </button>
                     </div>
@@ -226,9 +245,9 @@
                 <div class="step-content" id="successStep">
                     <div class="text-center">
                         <div style="font-size: 4rem; margin-bottom: var(--space-lg);">✅</div>
-                        <h2>تم الحجز بنجاح!</h2>
-                        <p class="mb-lg">شكراً لك. سنتواصل معك قريباً لتأكيد الموعد.</p>
-                        <a href="/dashboard.html" class="btn btn-primary">العودة للوحة التحكم</a>
+                        <h2>Booking Successful!</h2>
+                        <p class="mb-lg">Thank you. We will contact you soon to confirm your appointment.</p>
+                        <a href="/dashboard.html" class="btn btn-primary">Go to Dashboard</a>
                     </div>
                 </div>
             </div>
@@ -238,145 +257,10 @@
     <script src="/js/api.js"></script>
     <script src="/js/auth.js"></script>
     <script src="/js/validation.js"></script>
-    <script>
-        if (!AuthStore.isAuthenticated()) {
-            window.location.href = '/login.html?redirect=/booking.html' + window.location.search;
-        }
-
-        let selectedService = null;
-        let bookingId = null;
-        let stripe = null;
-        let elements = null;
-
-        const services = [
-            { id: 'physical_therapy', name: 'العلاج الطبيعي', price: 300 },
-            { id: 'weight_management', name: 'إدارة الوزن', price: 400 },
-            { id: 'nutrition_consultation', name: 'استشارة التغذية', price: 250 },
-            { id: 'rehabilitation', name: 'إعادة التأهيل', price: 350 },
-            { id: 'diet_plan', name: 'نظام غذائي', price: 500 },
-            { id: 'follow_up', name: 'متابعة', price: 150 }
-        ];
-
-        // Check URL for pre-selected service
-        const urlParams = new URLSearchParams(window.location.search);
-        const preSelectedService = urlParams.get('service');
-
-        // Render services
-        document.getElementById('servicesList').innerHTML = services.map(s => `
-            <div class="service-option ${preSelectedService === s.id ? 'selected' : ''}" data-id="${s.id}" data-price="${s.price}">
-                <h4>${s.name}</h4>
-                <div class="price">${s.price} جنيه</div>
-            </div>
-        `).join('');
-
-        if (preSelectedService) {
-            selectedService = services.find(s => s.id === preSelectedService);
-            document.getElementById('toStep2').disabled = false;
-        }
-
-        // Service selection
-        document.querySelectorAll('.service-option').forEach(el => {
-            el.addEventListener('click', function () {
-                document.querySelectorAll('.service-option').forEach(e => e.classList.remove('selected'));
-                this.classList.add('selected');
-                selectedService = services.find(s => s.id === this.dataset.id);
-                document.getElementById('toStep2').disabled = false;
-            });
-        });
-
-        // Step navigation
-        function showStep(stepNum) {
-            document.querySelectorAll('.step-content').forEach(el => el.classList.remove('active'));
-            document.querySelectorAll('.step').forEach(el => {
-                el.classList.remove('active', 'completed');
-                if (parseInt(el.dataset.step) < stepNum) el.classList.add('completed');
-                if (parseInt(el.dataset.step) === stepNum) el.classList.add('active');
-            });
-            document.getElementById('step' + stepNum)?.classList.add('active');
-        }
-
-        document.getElementById('toStep2').addEventListener('click', () => {
-            // Set min date to tomorrow
-            const tomorrow = new Date();
-            tomorrow.setDate(tomorrow.getDate() + 1);
-            document.getElementById('bookingDate').min = tomorrow.toISOString().slice(0, 16);
-
-            updateSummary();
-            showStep(2);
-        });
-
-        document.getElementById('backToStep1').addEventListener('click', () => showStep(1));
-        document.getElementById('backToStep2').addEventListener('click', () => showStep(2));
-
-        function updateSummary() {
-            document.getElementById('summaryBox').innerHTML = `
-                <div class="summary-row"><span>الخدمة:</span><span>${selectedService?.name || '-'}</span></div>
-                <div class="summary-row summary-total"><span>المبلغ:</span><span>${selectedService?.price || 0} جنيه</span></div>
-            `;
-        }
-
-        document.getElementById('toStep3').addEventListener('click', async () => {
-            const dateValue = document.getElementById('bookingDate').value;
-            if (!dateValue) {
-                alert('الرجاء اختيار التاريخ والوقت');
-                return;
-            }
-
-            try {
-                // Create booking
-                const bookingDate = new Date(dateValue).toISOString();
-                const notes = document.getElementById('notes').value;
-
-                const bookingResult = await API.createBooking(selectedService.id, bookingDate, notes);
-                bookingId = bookingResult.booking.id;
-
-                // Initialize Stripe
-                const config = await API.getPaymentConfig();
-                stripe = Stripe(config.publishableKey);
-
-                // Create payment intent
-                const paymentResult = await API.createPaymentIntent(bookingId);
-
-                elements = stripe.elements({ clientSecret: paymentResult.clientSecret });
-                const paymentElement = elements.create('payment');
-                paymentElement.mount('#paymentElement');
-
-                showStep(3);
-            } catch (error) {
-                alert(error.message || 'حدث خطأ');
-            }
-        });
-
-        document.getElementById('submitPayment').addEventListener('click', async () => {
-            const btn = document.getElementById('submitPayment');
-            btn.disabled = true;
-            document.getElementById('payBtnText').classList.add('hidden');
-            document.getElementById('paySpinner').classList.remove('hidden');
-
-            try {
-                const { error } = await stripe.confirmPayment({
-                    elements,
-                    confirmParams: { return_url: window.location.origin + '/dashboard.html' },
-                    redirect: 'if_required'
-                });
-
-                if (error) {
-                    document.getElementById('paymentMessage').textContent = error.message;
-                    document.getElementById('paymentMessage').classList.remove('hidden');
-                    document.getElementById('paymentMessage').classList.add('alert-error');
-                } else {
-                    document.querySelectorAll('.step-content').forEach(el => el.classList.remove('active'));
-                    document.getElementById('successStep').classList.add('active');
-                }
-            } catch (err) {
-                alert('حدث خطأ في الدفع');
-            } finally {
-                btn.disabled = false;
-                document.getElementById('payBtnText').classList.remove('hidden');
-                document.getElementById('paySpinner').classList.add('hidden');
-            }
-        });
-    </script>
+    <script src="/js/booking-controller.js"></script>
+    <script src="/js/api-error-handler.js"></script>
+    <!-- UI Feedback System -->
+    <script src="/js/ui-feedback.js"></script>
 </body>
 
 </html>

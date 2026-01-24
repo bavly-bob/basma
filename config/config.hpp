@@ -1,5 +1,8 @@
 #pragma once
 
+// Disable unsafe function warnings on Windows
+#define _CRT_SECURE_NO_WARNINGS
+
 #include <string>
 #include <cstdlib>
 #include <fstream>
@@ -22,11 +25,25 @@ public:
     }
     
     static std::string getTLSCertPath() {
-        return getEnvRequired("TLS_CERT_PATH");
+        // Optional in development, required in production
+        if (isProductionMode()) {
+            return getEnvRequired("TLS_CERT_PATH");
+        }
+        return getEnv("TLS_CERT_PATH", "");
     }
     
     static std::string getTLSKeyPath() {
-        return getEnvRequired("TLS_KEY_PATH");
+        // Optional in development, required in production
+        if (isProductionMode()) {
+            return getEnvRequired("TLS_KEY_PATH");
+        }
+        return getEnv("TLS_KEY_PATH", "");
+    }
+    
+    static bool useHTTPS() {
+        std::string certPath = getTLSCertPath();
+        std::string keyPath = getTLSKeyPath();
+        return !certPath.empty() && !keyPath.empty();
     }
     
     // Database Configuration

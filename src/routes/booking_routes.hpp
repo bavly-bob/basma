@@ -31,7 +31,7 @@ public:
             std::vector<crow::json::wvalue> services;
             services.push_back(crow::json::wvalue{
                 {"id", "physical_therapy"},
-                {"name", "العلاج الطبيعي - Physical Therapy"},
+                {"name", "Physical Therapy"},
                 {"description", "Professional physical therapy sessions"},
                 {"duration", 60},
                 {"price", 300},
@@ -39,7 +39,7 @@ public:
             });
             services.push_back(crow::json::wvalue{
                 {"id", "weight_management"},
-                {"name", "إدارة الوزن - Weight Management"},
+                {"name", "Weight Management"},
                 {"description", "Comprehensive weight loss program"},
                 {"duration", 45},
                 {"price", 400},
@@ -47,7 +47,7 @@ public:
             });
             services.push_back(crow::json::wvalue{
                 {"id", "nutrition_consultation"},
-                {"name", "استشارة التغذية - Nutrition Consultation"},
+                {"name", "Nutrition Consultation"},
                 {"description", "Personal consultation with Dr. Basma Gameel"},
                 {"duration", 30},
                 {"price", 250},
@@ -55,7 +55,7 @@ public:
             });
             services.push_back(crow::json::wvalue{
                 {"id", "rehabilitation"},
-                {"name", "إعادة التأهيل - Rehabilitation"},
+                {"name", "Rehabilitation"},
                 {"description", "Recovery and rehabilitation services"},
                 {"duration", 60},
                 {"price", 350},
@@ -63,7 +63,7 @@ public:
             });
             services.push_back(crow::json::wvalue{
                 {"id", "diet_plan"},
-                {"name", "نظام غذائي - Diet Plan"},
+                {"name", "Diet Plan"},
                 {"description", "Custom diet plan creation"},
                 {"duration", 45},
                 {"price", 500},
@@ -71,10 +71,18 @@ public:
             });
             services.push_back(crow::json::wvalue{
                 {"id", "follow_up"},
-                {"name", "متابعة - Follow-up"},
+                {"name", "Follow-up"},
                 {"description", "Follow-up appointment"},
                 {"duration", 20},
                 {"price", 150},
+                {"currency", "EGP"}
+            });
+            services.push_back(crow::json::wvalue{
+                {"id", "test_service"},
+                {"name", "Test Service"},
+                {"description", "A special service for testing and verification"},
+                {"duration", 15},
+                {"price", 100},
                 {"currency", "EGP"}
             });
             
@@ -408,7 +416,8 @@ private:
             {"nutrition_consultation", 250.0},
             {"rehabilitation", 350.0},
             {"diet_plan", 500.0},
-            {"follow_up", 150.0}
+            {"follow_up", 150.0},
+            {"test_service", 100.0}
         };
 
         auto it = prices.find(serviceType);

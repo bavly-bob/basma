@@ -224,7 +224,8 @@ public:
             "nutrition_consultation",
             "rehabilitation",
             "diet_plan",
-            "follow_up"
+            "follow_up",
+            "test_service"
         };
         
         return validServices.find(serviceType) != validServices.end();

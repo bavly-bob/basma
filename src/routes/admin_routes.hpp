@@ -55,6 +55,71 @@ public:
             return res;
         });
         
+        // Update user medical information (admin only)
+        CROW_ROUTE(app, "/api/admin/users/<string>/medical").methods("PUT"_method)
+        ([](const crow::request& req, const std::string& userId) {
+            crow::response res;
+            middleware::SecurityHeaders::applyAll(res, true);
+            
+            auto claims = middleware::AuthMiddleware::validateRequest(req);
+            if (!claims || !middleware::AuthMiddleware::hasRole(*claims, "admin")) {
+                res.code = claims ? 403 : 401;
+                res.body = claims ? middleware::AuthMiddleware::forbiddenResponse() 
+                                   : middleware::AuthMiddleware::unauthorizedResponse();
+                return res;
+            }
+            
+            try {
+                auto body = crow::json::load(req.body);
+                if (!body) {
+                    res.code = 400;
+                    res.body = R"({"error": "Invalid JSON"})";
+                    return res;
+                }
+                
+                auto user = models::UserRepository::findById(userId);
+                if (!user) {
+                    res.code = 404;
+                    res.body = R"({"error": "User not found"})";
+                    return res;
+                }
+                
+                using bsoncxx::builder::basic::kvp;
+                using bsoncxx::builder::basic::make_document;
+                bsoncxx::builder::basic::document updateDoc;
+                
+                if (body.has("medicalHistory")) {
+                    user->medicalHistory = security::InputValidator::sanitizeString(body["medicalHistory"].s());
+                    updateDoc.append(kvp("medicalHistory", user->medicalHistory));
+                }
+                
+                if (body.has("allergies")) {
+                    user->allergies = security::InputValidator::sanitizeString(body["allergies"].s());
+                    updateDoc.append(kvp("allergies", user->allergies));
+                }
+                
+                if (body.has("emergencyContact")) {
+                    user->emergencyContact = security::InputValidator::sanitizeString(body["emergencyContact"].s());
+                    updateDoc.append(kvp("emergencyContact", user->emergencyContact));
+                }
+                
+                if (!models::UserRepository::updateFields(userId, updateDoc.view())) {
+                    res.code = 500;
+                    res.body = R"({"error": "Failed to update medical information"})";
+                    return res;
+                }
+                
+                res.code = 200;
+                res.body = R"({"message": "Medical information updated", "user": )" + user->toJson() + "}";
+                
+            } catch (const std::exception& e) {
+                res.code = 500;
+                res.body = R"({"error": "Internal server error"})";
+            }
+            
+            return res;
+        });
+        
         // Create in-person booking
         CROW_ROUTE(app, "/api/admin/bookings").methods("POST"_method)
         ([](const crow::request& req) {

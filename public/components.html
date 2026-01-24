@@ -1,0 +1,380 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>مكونات واجهة المستخدم | سنتر بسمة</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link
+        href="https://fonts.googleapis.com/css2?family=Cairo:wght@300;400;500;600;700&family=Inter:wght@300;400;500;600;700&display=swap"
+        rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="/css/styles.css">
+    <style>
+        .components-container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 2rem;
+        }
+
+        .component-section {
+            background: white;
+            border-radius: 1rem;
+            padding: 2rem;
+            margin-bottom: 2rem;
+            box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+        }
+
+        .component-title {
+            font-size: 1.75rem;
+            font-weight: 700;
+            margin-bottom: 1.5rem;
+            color: var(--primary-600);
+            display: flex;
+            align-items: center;
+            gap: 0.75rem;
+        }
+
+        .component-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 1rem;
+        }
+
+        .button-showcase {
+            display: flex;
+            flex-direction: column;
+            gap: 1rem;
+        }
+
+        .form-showcase {
+            max-width: 400px;
+        }
+
+        .badge-example {
+            display: inline-block;
+            padding: 0.5rem 1rem;
+            background: var(--primary-100);
+            color: var(--primary-700);
+            border-radius: 0.5rem;
+            margin: 0.5rem;
+        }
+
+        .color-palette {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+            gap: 1rem;
+        }
+
+        .color-box {
+            padding: 2rem;
+            border-radius: 0.75rem;
+            text-align: center;
+            color: white;
+            font-weight: 600;
+        }
+
+        code {
+            background: var(--gray-100);
+            padding: 0.25rem 0.5rem;
+            border-radius: 0.25rem;
+            font-family: 'Courier New', monospace;
+            font-size: 0.875rem;
+        }
+
+        .page-header {
+            background: var(--gradient-hero);
+            color: white;
+            padding: 3rem 0;
+            margin-bottom: 2rem;
+            text-align: center;
+        }
+
+        .page-header h1 {
+            font-size: 2.5rem;
+            margin-bottom: 0.5rem;
+        }
+    </style>
+</head>
+
+<body>
+    <!-- Navbar -->
+    <nav class="navbar">
+        <div class="container flex-between">
+            <a href="/" class="navbar-brand">
+                <span style="font-size: 1.5rem;">🏥</span>
+                Basma Center
+            </a>
+            <div class="navbar-nav">
+                <a href="/index.html" class="nav-link">Home</a>
+                <a href="/about.html" class="nav-link">About</a>
+                <a href="/services.html" class="nav-link">Services</a>
+                <a href="/contact.html" class="nav-link">Contact</a>
+                <a href="/booking.html" class="btn btn-primary btn-sm">Book Now</a>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Page Header -->
+    <div class="page-header">
+        <h1>مكونات واجهة المستخدم</h1>
+        <p>عرض شامل لجميع العناصر والمكونات المستخدمة في التطبيق</p>
+    </div>
+
+    <!-- Components -->
+    <div class="components-container">
+
+        <!-- Buttons Section -->
+        <section class="component-section">
+            <h2 class="component-title">
+                <i class="fas fa-cursor"></i>
+                الأزرار (Buttons)
+            </h2>
+            <div class="button-showcase">
+                <div>
+                    <strong>الزر الأساسي:</strong>
+                    <div style="margin-top: 1rem;">
+                        <button class="btn btn-primary">احجز الآن</button>
+                        <button class="btn btn-primary" disabled>معطل</button>
+                    </div>
+                </div>
+                <div>
+                    <strong>زر خارجي (Outline):</strong>
+                    <div style="margin-top: 1rem;">
+                        <button class="btn btn-outline">إلغاء</button>
+                        <button class="btn btn-outline" disabled>معطل</button>
+                    </div>
+                </div>
+                <div>
+                    <strong>زر شفاف (Ghost):</strong>
+                    <div style="margin-top: 1rem;">
+                        <button class="btn btn-ghost">خيار</button>
+                        <button class="btn btn-ghost" disabled>معطل</button>
+                    </div>
+                </div>
+                <div>
+                    <strong>أزرار كبيرة:</strong>
+                    <div style="margin-top: 1rem;">
+                        <button class="btn btn-primary btn-lg">احجز موعدك الآن</button>
+                    </div>
+                </div>
+                <div>
+                    <strong>زر WhatsApp:</strong>
+                    <div style="margin-top: 1rem;">
+                        <a href="https://wa.me/201006336148" class="btn btn-whatsapp" target="_blank">
+                            <i class="fab fa-whatsapp"></i> تواصل عبر واتساب
+                        </a>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Forms Section -->
+        <section class="component-section">
+            <h2 class="component-title">
+                <i class="fas fa-list"></i>
+                نماذج (Forms)
+            </h2>
+            <div class="form-showcase">
+                <div class="form-group">
+                    <label class="form-label">البريد الإلكتروني</label>
+                    <input type="email" class="form-input" placeholder="your@email.com" />
+                </div>
+                <div class="form-group">
+                    <label class="form-label">كلمة المرور</label>
+                    <input type="password" class="form-input" placeholder="أدخل كلمة المرور" />
+                </div>
+                <div class="form-group">
+                    <label class="form-label">الملاحظات</label>
+                    <textarea class="form-input" rows="4" placeholder="اكتب ملاحظاتك هنا"></textarea>
+                </div>
+                <button class="btn btn-primary" style="width: 100%;">إرسال</button>
+            </div>
+        </section>
+
+        <!-- Cards Section -->
+        <section class="component-section">
+            <h2 class="component-title">
+                <i class="fas fa-id-card"></i>
+                البطاقات (Cards)
+            </h2>
+            <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); gap: 1.5rem;">
+                <div class="card">
+                    <h3 style="color: var(--primary-600); margin-bottom: 0.5rem;">خدمة متميزة</h3>
+                    <p style="color: var(--gray-600); margin-bottom: 1rem;">وصف مختصر للخدمة أو المنتج</p>
+                    <a href="#" class="btn btn-primary" style="width: 100%;">معرفة المزيد</a>
+                </div>
+                <div class="card">
+                    <h3 style="color: var(--primary-600); margin-bottom: 0.5rem;">عرض خاص</h3>
+                    <p style="color: var(--gray-600); margin-bottom: 1rem;">تفاصيل العرض الخاص والمميزات</p>
+                    <a href="#" class="btn btn-outline" style="width: 100%;">حول للعرض</a>
+                </div>
+            </div>
+        </section>
+
+        <!-- Alerts Section -->
+        <section class="component-section">
+            <h2 class="component-title">
+                <i class="fas fa-bell"></i>
+                تنبيهات (Alerts)
+            </h2>
+            <div class="alert alert-success">
+                <strong>نجاح!</strong> تم إكمال العملية بنجاح.
+            </div>
+            <div class="alert alert-error">
+                <strong>خطأ!</strong> حدث خطأ ما. يرجى المحاولة مرة أخرى.
+            </div>
+        </section>
+
+        <!-- Colors Section -->
+        <section class="component-section">
+            <h2 class="component-title">
+                <i class="fas fa-palette"></i>
+                الألوان (Colors)
+            </h2>
+            <div class="color-palette">
+                <div class="color-box" style="background: var(--primary-500); grid-column: span 2;">
+                    Primary<br><code>#00b49f</code>
+                </div>
+                <div class="color-box" style="background: var(--primary-600);">
+                    Primary Dark<br><code>#00a08c</code>
+                </div>
+                <div class="color-box" style="background: var(--accent-500);">
+                    Accent<br><code>#e6941e</code>
+                </div>
+                <div class="color-box" style="background: var(--success); color: white;">
+                    Success<br><code>#10b981</code>
+                </div>
+                <div class="color-box" style="background: var(--error); color: white;">
+                    Error<br><code>#ef4444</code>
+                </div>
+            </div>
+        </section>
+
+        <!-- Badges Section -->
+        <section class="component-section">
+            <h2 class="component-title">
+                <i class="fas fa-tag"></i>
+                الشارات (Badges)
+            </h2>
+            <div>
+                <span class="badge-example">جديد</span>
+                <span class="badge-example" style="background: var(--accent-400); color: white;">الأكثر طلباً</span>
+                <span class="badge-example" style="background: var(--success); color: white;">متوفر</span>
+                <span class="badge-example" style="background: var(--error); color: white;">ممتلئ</span>
+            </div>
+        </section>
+
+        <!-- Typography Section -->
+        <section class="component-section">
+            <h2 class="component-title">
+                <i class="fas fa-font"></i>
+                الطباعة (Typography)
+            </h2>
+            <h1>هذا عنوان H1 - كبير جداً</h1>
+            <h2>هذا عنوان H2 - كبير</h2>
+            <h3>هذا عنوان H3 - متوسط</h3>
+            <p>هذا نص عادي مع بعض التفاصيل المهمة. يمكن استخدامه لوصف الخدمات أو تقديم معلومات أساسية للمستخدم.</p>
+            <p style="color: var(--gray-500); font-size: 0.95rem;">نص ثانوي أو مساعد</p>
+        </section>
+
+        <!-- Icons Section -->
+        <section class="component-section">
+            <h2 class="component-title">
+                <i class="fas fa-icons"></i>
+                الرموز (Icons)
+            </h2>
+            <div style="display: flex; flex-wrap: wrap; gap: 1rem; font-size: 1.5rem;">
+                <i class="fas fa-dumbbell" style="color: var(--primary-500);"></i>
+                <i class="fas fa-weight-scale" style="color: var(--accent-500);"></i>
+                <i class="fas fa-apple" style="color: var(--success);"></i>
+                <i class="fas fa-heart-pulse" style="color: var(--error);"></i>
+                <i class="fas fa-chart-line" style="color: var(--primary-600);"></i>
+                <i class="fas fa-phone" style="color: var(--primary-500);"></i>
+                <i class="fas fa-map-marker" style="color: var(--accent-500);"></i>
+                <i class="fas fa-clock" style="color: var(--primary-600);"></i>
+                <i class="fab fa-facebook" style="color: var(--info);"></i>
+                <i class="fab fa-whatsapp" style="color: #25D366;"></i>
+            </div>
+        </section>
+
+        <!-- Info Box Section -->
+        <section class="component-section">
+            <h2 class="component-title">
+                <i class="fas fa-info-circle"></i>
+                صناديق معلومات (Info Boxes)
+            </h2>
+            <div style="display: grid; grid-template-columns: repeat(2, 1fr); gap: 1.5rem;">
+                <div
+                    style="background: var(--primary-50); padding: 1.5rem; border-radius: 0.75rem; border-right: 4px solid var(--primary-500);">
+                    <h4 style="color: var(--primary-600); margin-bottom: 0.5rem;">معلومة مهمة</h4>
+                    <p style="color: var(--gray-600); font-size: 0.95rem;">هذه معلومة مهمة يجب على المستخدم أن يعيها
+                        جيداً</p>
+                </div>
+                <div
+                    style="background: #fff3cd; padding: 1.5rem; border-radius: 0.75rem; border-right: 4px solid var(--warning);">
+                    <h4 style="color: var(--warning); margin-bottom: 0.5rem;">تحذير</h4>
+                    <p style="color: var(--gray-600); font-size: 0.95rem;">يرجى الانتباه لهذه النقطة المهمة</p>
+                </div>
+            </div>
+        </section>
+
+    </div>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="container grid" style="grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));">
+            <div>
+                <h3 class="mb-md">Basma Center</h3>
+                <p style="color: var(--slate-400); max-width: 300px;">
+                    Your trusted partner in health and rehabilitation, providing professional medical services in Sohag.
+                </p>
+            </div>
+
+            <div>
+                <h3 class="mb-md">Quick Links</h3>
+                <ul class="footer-links">
+                    <li><a href="/index.html">Home</a></li>
+                    <li><a href="/about.html">About Us</a></li>
+                    <li><a href="/services.html">Our Services</a></li>
+                    <li><a href="/booking.html">Book Appointment</a></li>
+                    <li><a href="/contact.html">Contact Us</a></li>
+                </ul>
+            </div>
+
+            <div>
+                <h3 class="mb-md">Contact Info</h3>
+                <ul class="footer-links">
+                    <li class="flex gap-sm"><span style="color: var(--primary-400);">📍</span> Sohag, Egypt</li>
+                    <li class="flex gap-sm"><span style="color: var(--primary-400);">📧</span> info@basmacenter.com</li>
+                    <li class="flex gap-sm"><span style="color: var(--primary-400);">📞</span> +20 100 123 4567</li>
+                </ul>
+            </div>
+        </div>
+
+        <div class="footer-bottom container">
+            <p>© 2026 Basma Center. Dedicated to your recovery and well-being.</p>
+        </div>
+    </footer>
+
+    <script>
+        // Mobile nav toggle
+        document.getElementById('navToggle').addEventListener('click', function () {
+            document.getElementById('navMenu').classList.toggle('active');
+        });
+
+        // Scroll effects
+        window.addEventListener('scroll', function () {
+            const navbar = document.getElementById('navbar');
+            if (window.scrollY > 50) {
+                navbar.classList.add('scrolled');
+            } else {
+                navbar.classList.remove('scrolled');
+            }
+        });
+    </script>
+</body>
+
+</html>
