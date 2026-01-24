@@ -89,7 +89,7 @@ public:
             
             db.run_command(cmd.view());
             return true;
-        } catch (const mongocxx::exception& e) {
+        } catch (const mongocxx::exception&) {
             return false;
         }
     }

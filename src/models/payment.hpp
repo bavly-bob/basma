@@ -154,7 +154,7 @@ public:
                 return result->inserted_id().get_oid().value.to_string();
             }
             return std::nullopt;
-        } catch (const mongocxx::exception& e) {
+        } catch (const mongocxx::exception&) {
             return std::nullopt;
         }
     }
@@ -181,7 +181,7 @@ public:
                 return Payment::fromBson(result->view());
             }
             return std::nullopt;
-        } catch (const mongocxx::exception& e) {
+        } catch (const mongocxx::exception&) {
             return std::nullopt;
         }
     }
@@ -203,7 +203,7 @@ public:
                 return Payment::fromBson(result->view());
             }
             return std::nullopt;
-        } catch (const mongocxx::exception& e) {
+        } catch (const mongocxx::exception&) {
             return std::nullopt;
         }
     }
@@ -225,7 +225,7 @@ public:
                 return Payment::fromBson(result->view());
             }
             return std::nullopt;
-        } catch (const mongocxx::exception& e) {
+        } catch (const mongocxx::exception&) {
             return std::nullopt;
         }
     }

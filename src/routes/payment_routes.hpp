@@ -30,7 +30,7 @@ public:
         CROW_ROUTE(app, "/api/payments/config")
         ([](const crow::request& req) {
             crow::response res;
-            middleware::SecurityHeaders::applyAll(res, true);
+            ::basma::middleware::SecurityHeaders::applyAll(res, true);
             
             res.code = 200;
             res.body = R"({"publishableKey": ")" + 
@@ -43,29 +43,29 @@ public:
         CROW_ROUTE(app, "/api/payments/create-intent").methods("POST"_method)
         ([](const crow::request& req) {
             crow::response res;
-            middleware::SecurityHeaders::applyAll(res, true);
+            ::basma::middleware::SecurityHeaders::applyAll(res, true);
             
             std::string clientIP = req.get_header_value("X-Forwarded-For");
             if (clientIP.empty()) clientIP = "unknown";
             
             // Rate limiting for payment creation
-            if (!middleware::RateLimiter::checkLimit(clientIP, "payment")) {
+            if (!::basma::middleware::RateLimiter::checkLimit(clientIP, "payment")) {
                 res.code = 429;
                 res.body = R"({"error": "Too many requests"})";
                 return res;
             }
-            middleware::RateLimiter::recordRequest(clientIP, "payment");
+            ::basma::middleware::RateLimiter::recordRequest(clientIP, "payment");
             
-            auto claims = middleware::AuthMiddleware::validateRequest(req);
+            auto claims = ::basma::middleware::AuthMiddleware::validateRequest(req);
             if (!claims) {
                 res.code = 401;
-                res.body = middleware::AuthMiddleware::unauthorizedResponse();
+                res.body = ::basma::middleware::AuthMiddleware::unauthorizedResponse();
                 return res;
             }
             
             // Verify CSRF token
             std::string csrfToken = req.get_header_value("X-CSRF-Token");
-            if (!middleware::CSRFProtection::validateToken(csrfToken, claims->userId)) {
+            if (!::basma::middleware::CSRFProtection::validateToken(csrfToken, claims->userId)) {
                 res.code = 403;
                 res.body = R"({"error": "Invalid CSRF token"})";
                 return res;
@@ -97,7 +97,7 @@ public:
                 
                 if (booking->userId != claims->userId) {
                     res.code = 403;
-                    res.body = middleware::AuthMiddleware::forbiddenResponse();
+                    res.body = ::basma::middleware::AuthMiddleware::forbiddenResponse();
                     return res;
                 }
                 
@@ -163,7 +163,7 @@ public:
                     "currency": "EGP"
                 })";
                 
-            } catch (const std::exception& e) {
+            } catch (const std::exception&) {
                 res.code = 500;
                 res.body = R"({"error": "Internal server error"})";
             }
@@ -225,12 +225,12 @@ public:
         CROW_ROUTE(app, "/api/payments/history")
         ([](const crow::request& req) {
             crow::response res;
-            middleware::SecurityHeaders::applyAll(res, true);
+            ::basma::middleware::SecurityHeaders::applyAll(res, true);
             
-            auto claims = middleware::AuthMiddleware::validateRequest(req);
+            auto claims = ::basma::middleware::AuthMiddleware::validateRequest(req);
             if (!claims) {
                 res.code = 401;
-                res.body = middleware::AuthMiddleware::unauthorizedResponse();
+                res.body = ::basma::middleware::AuthMiddleware::unauthorizedResponse();
                 return res;
             }
             

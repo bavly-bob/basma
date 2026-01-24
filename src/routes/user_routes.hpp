@@ -25,12 +25,12 @@ public:
         CROW_ROUTE(app, "/api/users/profile").methods("GET"_method)
         ([](const crow::request& req) {
             crow::response res;
-            middleware::SecurityHeaders::applyAll(res, true);
+            ::basma::middleware::SecurityHeaders::applyAll(res, true);
             
-            auto claims = middleware::AuthMiddleware::validateRequest(req);
+            auto claims = ::basma::middleware::AuthMiddleware::validateRequest(req);
             if (!claims) {
                 res.code = 401;
-                res.body = middleware::AuthMiddleware::unauthorizedResponse();
+                res.body = ::basma::middleware::AuthMiddleware::unauthorizedResponse();
                 return res;
             }
             
@@ -51,18 +51,18 @@ public:
         CROW_ROUTE(app, "/api/users/profile").methods("PUT"_method)
         ([](const crow::request& req) {
             crow::response res;
-            middleware::SecurityHeaders::applyAll(res, true);
+            ::basma::middleware::SecurityHeaders::applyAll(res, true);
             
-            auto claims = middleware::AuthMiddleware::validateRequest(req);
+            auto claims = ::basma::middleware::AuthMiddleware::validateRequest(req);
             if (!claims) {
                 res.code = 401;
-                res.body = middleware::AuthMiddleware::unauthorizedResponse();
+                res.body = ::basma::middleware::AuthMiddleware::unauthorizedResponse();
                 return res;
             }
             
             // Verify CSRF token
             std::string csrfToken = req.get_header_value("X-CSRF-Token");
-            if (!middleware::CSRFProtection::validateToken(csrfToken, claims->userId)) {
+            if (!::basma::middleware::CSRFProtection::validateToken(csrfToken, claims->userId)) {
                 res.code = 403;
                 res.body = R"({"error": "Invalid CSRF token"})";
                 return res;
@@ -113,7 +113,7 @@ public:
                 res.code = 200;
                 res.body = R"({"message": "Profile updated", "user": )" + user->toJson() + "}";
                 
-            } catch (const std::exception& e) {
+            } catch (const std::exception&) {
                 res.code = 500;
                 res.body = R"({"error": "Internal server error"})";
             }
@@ -125,18 +125,18 @@ public:
         CROW_ROUTE(app, "/api/users/password").methods("PUT"_method)
         ([](const crow::request& req) {
             crow::response res;
-            middleware::SecurityHeaders::applyAll(res, true);
+            ::basma::middleware::SecurityHeaders::applyAll(res, true);
             
-            auto claims = middleware::AuthMiddleware::validateRequest(req);
+            auto claims = ::basma::middleware::AuthMiddleware::validateRequest(req);
             if (!claims) {
                 res.code = 401;
-                res.body = middleware::AuthMiddleware::unauthorizedResponse();
+                res.body = ::basma::middleware::AuthMiddleware::unauthorizedResponse();
                 return res;
             }
             
             // Verify CSRF token
             std::string csrfToken = req.get_header_value("X-CSRF-Token");
-            if (!middleware::CSRFProtection::validateToken(csrfToken, claims->userId)) {
+            if (!::basma::middleware::CSRFProtection::validateToken(csrfToken, claims->userId)) {
                 res.code = 403;
                 res.body = R"({"error": "Invalid CSRF token"})";
                 return res;
@@ -190,7 +190,7 @@ public:
                 res.code = 200;
                 res.body = R"({"message": "Password updated successfully"})";
                 
-            } catch (const std::exception& e) {
+            } catch (const std::exception&) {
                 res.code = 500;
                 res.body = R"({"error": "Internal server error"})";
             }

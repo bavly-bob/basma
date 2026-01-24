@@ -20,13 +20,13 @@ public:
         CROW_ROUTE(app, "/api/admin/bookings")
         ([](const crow::request& req) {
             crow::response res;
-            middleware::SecurityHeaders::applyAll(res, true);
+            ::basma::middleware::SecurityHeaders::applyAll(res, true);
             
-            auto claims = middleware::AuthMiddleware::validateRequest(req);
-            if (!claims || !middleware::AuthMiddleware::hasRole(*claims, "receptionist")) {
+            auto claims = ::basma::middleware::AuthMiddleware::validateRequest(req);
+            if (!claims || !::basma::middleware::AuthMiddleware::hasRole(*claims, "receptionist")) {
                 res.code = claims ? 403 : 401;
-                res.body = claims ? middleware::AuthMiddleware::forbiddenResponse() 
-                                   : middleware::AuthMiddleware::unauthorizedResponse();
+                res.body = claims ? ::basma::middleware::AuthMiddleware::forbiddenResponse() 
+                                   : ::basma::middleware::AuthMiddleware::unauthorizedResponse();
                 return res;
             }
             
@@ -59,13 +59,13 @@ public:
         CROW_ROUTE(app, "/api/admin/users/<string>/medical").methods("PUT"_method)
         ([](const crow::request& req, const std::string& userId) {
             crow::response res;
-            middleware::SecurityHeaders::applyAll(res, true);
+            ::basma::middleware::SecurityHeaders::applyAll(res, true);
             
-            auto claims = middleware::AuthMiddleware::validateRequest(req);
-            if (!claims || !middleware::AuthMiddleware::hasRole(*claims, "admin")) {
+            auto claims = ::basma::middleware::AuthMiddleware::validateRequest(req);
+            if (!claims || !::basma::middleware::AuthMiddleware::hasRole(*claims, "admin")) {
                 res.code = claims ? 403 : 401;
-                res.body = claims ? middleware::AuthMiddleware::forbiddenResponse() 
-                                   : middleware::AuthMiddleware::unauthorizedResponse();
+                res.body = claims ? ::basma::middleware::AuthMiddleware::forbiddenResponse() 
+                                   : ::basma::middleware::AuthMiddleware::unauthorizedResponse();
                 return res;
             }
             
@@ -112,7 +112,7 @@ public:
                 res.code = 200;
                 res.body = R"({"message": "Medical information updated", "user": )" + user->toJson() + "}";
                 
-            } catch (const std::exception& e) {
+            } catch (const std::exception&) {
                 res.code = 500;
                 res.body = R"({"error": "Internal server error"})";
             }
@@ -124,13 +124,13 @@ public:
         CROW_ROUTE(app, "/api/admin/bookings").methods("POST"_method)
         ([](const crow::request& req) {
             crow::response res;
-            middleware::SecurityHeaders::applyAll(res, true);
+            ::basma::middleware::SecurityHeaders::applyAll(res, true);
             
-            auto claims = middleware::AuthMiddleware::validateRequest(req);
-            if (!claims || !middleware::AuthMiddleware::hasRole(*claims, "receptionist")) {
+            auto claims = ::basma::middleware::AuthMiddleware::validateRequest(req);
+            if (!claims || !::basma::middleware::AuthMiddleware::hasRole(*claims, "receptionist")) {
                 res.code = claims ? 403 : 401;
-                res.body = claims ? middleware::AuthMiddleware::forbiddenResponse() 
-                                   : middleware::AuthMiddleware::unauthorizedResponse();
+                res.body = claims ? ::basma::middleware::AuthMiddleware::forbiddenResponse() 
+                                   : ::basma::middleware::AuthMiddleware::unauthorizedResponse();
                 return res;
             }
             
@@ -176,13 +176,13 @@ public:
         CROW_ROUTE(app, "/api/admin/bookings/<string>/status").methods("PUT"_method)
         ([](const crow::request& req, const std::string& id) {
             crow::response res;
-            middleware::SecurityHeaders::applyAll(res, true);
+            ::basma::middleware::SecurityHeaders::applyAll(res, true);
             
-            auto claims = middleware::AuthMiddleware::validateRequest(req);
-            if (!claims || !middleware::AuthMiddleware::hasRole(*claims, "receptionist")) {
+            auto claims = ::basma::middleware::AuthMiddleware::validateRequest(req);
+            if (!claims || !::basma::middleware::AuthMiddleware::hasRole(*claims, "receptionist")) {
                 res.code = claims ? 403 : 401;
-                res.body = claims ? middleware::AuthMiddleware::forbiddenResponse() 
-                                   : middleware::AuthMiddleware::unauthorizedResponse();
+                res.body = claims ? ::basma::middleware::AuthMiddleware::forbiddenResponse() 
+                                   : ::basma::middleware::AuthMiddleware::unauthorizedResponse();
                 return res;
             }
             

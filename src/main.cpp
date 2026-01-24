@@ -96,7 +96,7 @@ crow::response serveStaticFile(const fs::path& staticDir,
     res.set_header("Content-Type", getContentType(relPath));
     res.set_header("Cache-Control", "public, max-age=86400");
 
-    basma::middleware::SecurityHeaders::applyAll(res);
+    ::basma::middleware::SecurityHeaders::applyAll(res);
 
     return res;
 }
@@ -161,7 +161,7 @@ int main() {
         CROW_ROUTE(app, "/api/<path>").methods("OPTIONS"_method)
         ([](const std::string&) {
             crow::response res;
-            basma::middleware::SecurityHeaders::applyCORS(res);
+            ::basma::middleware::SecurityHeaders::applyCORS(res);
             res.code = 200;
             return res;
         });

@@ -65,7 +65,19 @@ Write-Color "Using vcpkg at: $vcpkgExe" 'Green'
 Write-Color "Installing dependencies..." 'Cyan'
 $Packages = @("crow", "mongo-cxx-driver", "openssl", "curl")
 $Triplet = "x64-windows"
-Run-Cmd $vcpkgExe @("install", $Packages, "--triplet", $Triplet)
+
+# Create a flat array of arguments for Run-Cmd
+$VcpkgArgs = @("install")
+$VcpkgArgs += $Packages
+$VcpkgArgs += @("--triplet", $Triplet)
+
+Run-Cmd $vcpkgExe $VcpkgArgs
+
+# 0. Clean Build Directory
+Write-Color "Cleaning build directory..." 'Cyan'
+if (Test-Path "build") {
+    Remove-Item -Recurse -Force "build" -ErrorAction SilentlyContinue
+}
 
 # 3. Configure CMake
 Write-Color "Configuring CMake..." 'Cyan'
@@ -109,9 +121,18 @@ foreach ($Gen in $Generators) {
             Write-Color "Configuration successful with $Gen" 'Green'
             break
         }
+        else {
+            Write-Color "Generator $Gen failed with exit code $LASTEXITCODE. Cleaning up for next attempt..." 'Yellow'
+            if (Test-Path "build") {
+                Remove-Item -Recurse -Force "build" -ErrorAction SilentlyContinue
+            }
+        }
     }
     catch {
-        Write-Color "Generator $Gen failed." 'DarkGray'
+        Write-Color "Generator $Gen failed: $_" 'DarkGray'
+        if (Test-Path "build") {
+            Remove-Item -Recurse -Force "build" -ErrorAction SilentlyContinue
+        }
     }
 }
 

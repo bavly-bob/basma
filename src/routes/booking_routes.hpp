@@ -23,7 +23,7 @@ public:
         CROW_ROUTE(app, "/api/services")
         ([](const crow::request& req) {
             crow::response res;
-            middleware::SecurityHeaders::applyAll(res, true);
+            ::basma::middleware::SecurityHeaders::applyAll(res, true);
 
             res.code = 200;
 
@@ -95,12 +95,12 @@ public:
         CROW_ROUTE(app, "/api/bookings")
         ([](const crow::request& req) {
             crow::response res;
-            middleware::SecurityHeaders::applyAll(res, true);
+            ::basma::middleware::SecurityHeaders::applyAll(res, true);
 
-            auto claims = middleware::AuthMiddleware::validateRequest(req);
+            auto claims = ::basma::middleware::AuthMiddleware::validateRequest(req);
             if (!claims) {
                 res.code = 401;
-                res.body = middleware::AuthMiddleware::unauthorizedResponse();
+                res.body = ::basma::middleware::AuthMiddleware::unauthorizedResponse();
                 return res;
             }
 
@@ -133,17 +133,17 @@ public:
         CROW_ROUTE(app, "/api/bookings").methods("POST"_method)
         ([](const crow::request& req) {
             crow::response res;
-            middleware::SecurityHeaders::applyAll(res, true);
+            ::basma::middleware::SecurityHeaders::applyAll(res, true);
 
-            auto claims = middleware::AuthMiddleware::validateRequest(req);
+            auto claims = ::basma::middleware::AuthMiddleware::validateRequest(req);
             if (!claims) {
                 res.code = 401;
-                res.body = middleware::AuthMiddleware::unauthorizedResponse();
+                res.body = ::basma::middleware::AuthMiddleware::unauthorizedResponse();
                 return res;
             }
 
             std::string csrfToken = req.get_header_value("X-CSRF-Token");
-            if (!middleware::CSRFProtection::validateToken(csrfToken, claims->userId)) {
+            if (!::basma::middleware::CSRFProtection::validateToken(csrfToken, claims->userId)) {
                 res.code = 403;
                 res.body = R"({"error": "Invalid CSRF token"})";
                 return res;
@@ -227,12 +227,12 @@ public:
         CROW_ROUTE(app, "/api/bookings/<string>")
         ([](const crow::request& req, const std::string& id) {
             crow::response res;
-            middleware::SecurityHeaders::applyAll(res, true);
+            ::basma::middleware::SecurityHeaders::applyAll(res, true);
 
-            auto claims = middleware::AuthMiddleware::validateRequest(req);
+            auto claims = ::basma::middleware::AuthMiddleware::validateRequest(req);
             if (!claims) {
                 res.code = 401;
-                res.body = middleware::AuthMiddleware::unauthorizedResponse();
+                res.body = ::basma::middleware::AuthMiddleware::unauthorizedResponse();
                 return res;
             }
 
@@ -250,9 +250,9 @@ public:
             }
 
             if (booking->userId != claims->userId &&
-                !middleware::AuthMiddleware::hasRole(*claims, "receptionist")) {
+                !::basma::middleware::AuthMiddleware::hasRole(*claims, "receptionist")) {
                 res.code = 403;
-                res.body = middleware::AuthMiddleware::forbiddenResponse();
+                res.body = ::basma::middleware::AuthMiddleware::forbiddenResponse();
                 return res;
             }
 
@@ -265,17 +265,17 @@ public:
         CROW_ROUTE(app, "/api/bookings/<string>").methods("PUT"_method)
         ([](const crow::request& req, const std::string& id) {
             crow::response res;
-            middleware::SecurityHeaders::applyAll(res, true);
+            ::basma::middleware::SecurityHeaders::applyAll(res, true);
 
-            auto claims = middleware::AuthMiddleware::validateRequest(req);
+            auto claims = ::basma::middleware::AuthMiddleware::validateRequest(req);
             if (!claims) {
                 res.code = 401;
-                res.body = middleware::AuthMiddleware::unauthorizedResponse();
+                res.body = ::basma::middleware::AuthMiddleware::unauthorizedResponse();
                 return res;
             }
 
             std::string csrfToken = req.get_header_value("X-CSRF-Token");
-            if (!middleware::CSRFProtection::validateToken(csrfToken, claims->userId)) {
+            if (!::basma::middleware::CSRFProtection::validateToken(csrfToken, claims->userId)) {
                 res.code = 403;
                 res.body = R"({"error": "Invalid CSRF token"})";
                 return res;
@@ -295,9 +295,9 @@ public:
             }
 
             if (booking->userId != claims->userId &&
-                !middleware::AuthMiddleware::hasRole(*claims, "receptionist")) {
+                !::basma::middleware::AuthMiddleware::hasRole(*claims, "receptionist")) {
                 res.code = 403;
-                res.body = middleware::AuthMiddleware::forbiddenResponse();
+                res.body = ::basma::middleware::AuthMiddleware::forbiddenResponse();
                 return res;
             }
 
@@ -360,17 +360,17 @@ public:
         CROW_ROUTE(app, "/api/bookings/<string>").methods("DELETE"_method)
         ([](const crow::request& req, const std::string& id) {
             crow::response res;
-            middleware::SecurityHeaders::applyAll(res, true);
+            ::basma::middleware::SecurityHeaders::applyAll(res, true);
 
-            auto claims = middleware::AuthMiddleware::validateRequest(req);
+            auto claims = ::basma::middleware::AuthMiddleware::validateRequest(req);
             if (!claims) {
                 res.code = 401;
-                res.body = middleware::AuthMiddleware::unauthorizedResponse();
+                res.body = ::basma::middleware::AuthMiddleware::unauthorizedResponse();
                 return res;
             }
 
             std::string csrfToken = req.get_header_value("X-CSRF-Token");
-            if (!middleware::CSRFProtection::validateToken(csrfToken, claims->userId)) {
+            if (!::basma::middleware::CSRFProtection::validateToken(csrfToken, claims->userId)) {
                 res.code = 403;
                 res.body = R"({"error": "Invalid CSRF token"})";
                 return res;
@@ -390,9 +390,9 @@ public:
             }
 
             if (booking->userId != claims->userId &&
-                !middleware::AuthMiddleware::hasRole(*claims, "admin")) {
+                !::basma::middleware::AuthMiddleware::hasRole(*claims, "admin")) {
                 res.code = 403;
-                res.body = middleware::AuthMiddleware::forbiddenResponse();
+                res.body = ::basma::middleware::AuthMiddleware::forbiddenResponse();
                 return res;
             }
 
